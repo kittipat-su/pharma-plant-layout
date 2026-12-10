@@ -1727,16 +1727,33 @@ function fd81Items(){
   const stR=frag=>{ const s=rule(frag); return s==='pass'?'covered':s==='na'?'na':'partial'; };
   const yn=(b,partial)=>b?'covered':(partial?'partial':'missing');
   const core=['receiving','quarantine','released','rejected','dispensing','fg_store'];
+  const names=ids=>ids.map(id=>ROOMS[id]?ROOMS[id].th:id).join(' · ');
+  // ข้อ 9 — ต้องมีห้องเปลี่ยนชุด + PAL/gowning ที่ "เข้าสู่พื้นที่ผลิต" จริง (กฎ ข้อ 60, 34) และสายปลอดเชื้อต้องผ่าน gowning cascade (กฎ ข้อ 358, 350)
+  const gownBase=has('change_room')&&(has('pal')||has('gowning'));
+  const cascade=FORMS[state.form].sterile?rule('ข้อ 358, 350'):'pass';
+  const access=rule('ข้อ 60, 34');
+  const st9 = gownBase&&cascade!=='fail'&&access!=='fail' ? 'covered' : ((gownBase||GOWNINGS.some(has))?'partial':'missing');
+  const note9=[cascade==='fail'?'ห้องเปลี่ยนชุดตามเกรดยังไม่ครบ (ดูรายการตรวจ gowning cascade)':'', access==='fail'?'PAL/ห้องเปลี่ยนชุดยังไม่เชื่อมเข้าสายผลิต (ดูรายการตรวจ ข้อ 60, 34)':''].filter(Boolean).join(' · ');
+  // ข้อ 10 — ห้องตามข้อความของข้อเอง + ห้องล้าง/คลังเครื่องมือสะอาด (ตรงกับกฎ "F-D3-81 ข้อ 10")
+  const miss10=[...core,'sampling',...prodIds(),'eq_wash','eq_store'].filter(id=>!has(id));
+  const noQC=!has('qc_chem')&&!has('qc_micro');
+  const ok10=!miss10.length&&!noQC;
+  const note10=state.placed.length&&!ok10 ? 'ยังขาด: '+[names(miss10), noQC?'ห้อง QC':''].filter(Boolean).join(' · ') : '';
+  // ข้อ 16 — ผัง QC ครบ (เคมี + micro + รับ/เก็บตัวอย่าง + เปลี่ยนชุดเข้า micro) และแยกจากผลิตจริง (ตรงกับกฎ ข้อ 55, 56)
+  const need16=['qc_chem','qc_micro','qc_receipt','qc_gown'], miss16=need16.filter(id=>!has(id)), anyQC=need16.some(has);
+  const qcSepBad=lastResults.some(r=>r.cl.startsWith('ข้อ 55')&&(r.s==='fail'||r.s==='warn'));
+  const st16 = !miss16.length&&!qcSepBad ? 'covered' : (anyQC?'partial':'missing');
+  const note16=anyQC ? [miss16.length?'ยังขาด: '+names(miss16):'', qcSepBad?'ห้อง QC ยังแยกไม่ครบตามข้อ 55 (ดูรายการตรวจ)':''].filter(Boolean).join(' · ') : '';
   return [
-    {no:'9',  item:'ห้องเปลี่ยนชุด + gowning เข้าพื้นที่ผลิตตามเกรด', st:yn(has('change_room')&&(has('pal')||has('gowning')),false)},
-    {no:'10', item:'ผังผลิต+คลัง ห้องมีชื่อครบ (รับ/กักกัน/สุ่ม/ปล่อยผ่าน/ชั่ง/ผลิต/บรรจุ/QC/FG)', st:yn(prodIds().every(has)&&core.every(has),state.placed.length>0)},
+    {no:'9',  item:'ห้องเปลี่ยนชุด + gowning เข้าพื้นที่ผลิตตามเกรด', st:st9, note:note9},
+    {no:'10', item:'ผังผลิต+คลัง ห้องมีชื่อครบ (รับ/กักกัน/สุ่ม/ปล่อยผ่าน/ชั่ง/ผลิต/บรรจุ/QC/FG) + ห้องล้างและคลังเครื่องมือสะอาด', st:yn(ok10,state.placed.length>0), note:note10},
     {no:'13', item:'HVAC ต่อห้อง: class · T · RH · ΔP · airflow · ACH · dust · HEPA · alarm', st:grd?'partial':'na', note:'กรอกใน “ข้อมูลห้อง” แล้วดูปุ่ม “ตาราง”'},
     {no:'13a',item:'มี AHU จ่ายอากาศ HEPA ให้พื้นที่สะอาด (ข้อ 41)', st:grd?yn(has('ahu'),false):'na'},
     {no:'13b',item:'ความดันไล่ 10–15 Pa สูง→ต่ำ (ข้อ 360)', st:stR('ΔP')},
     {no:'13c',item:'Grade A เป็น unidirectional airflow (ข้อ 310/361)', st:stR('UDAF')},
     {no:'13d',item:'ระบบดูดฝุ่นในห้องมีฝุ่น (ข้อ 42/43)', st:stR('ดูดฝุ่น')},
     {no:'14', item:'ระบุ/คุม T · RH · ΔP ในผลิต+คลัง', st:'partial', note:'กรอกใน “ข้อมูลห้อง”'},
-    {no:'16', item:'ผัง QC (เคมี/จุลชีววิทยา) แยกจากผลิต', st:yn(has('qc_chem')&&has('qc_micro'),has('qc_chem')||has('qc_micro'))},
+    {no:'16', item:'ผัง QC (เคมี/จุลชีววิทยา + รับ/เก็บตัวอย่าง + เปลี่ยนชุดเข้า micro) แยกจากผลิต', st:st16, note:note16},
     {no:'19', item:'ระบบน้ำ PW/WFI', st:yn(has('water_sys'),false)},
     {no:'P2S-9', item:'แอร์ล็อก/พาสบ็อกซ์ ระหว่างพื้นที่ต่างระดับความสะอาด', st:yn(hasMaterialAirlock(),false)},
     {no:'P2S-9b', item:'ประตูแอร์ล็อก 2 บาน + interlock (ข้อ 359)', st:stR('interlock')},
@@ -2109,7 +2126,7 @@ function closeAllModals(){ document.querySelectorAll('.modal-back').forEach(m=>m
 $('#schedbtn').onclick=()=>{ $('#sched_body').innerHTML=scheduleTableHTML(); $('#schedmodal').hidden=false; };
 $('#sched_close').onclick=$('#sched_ok').onclick=closeAllModals;
 $('#schedmodal').addEventListener('click',e=>{ if(e.target===$('#schedmodal')) closeAllModals(); });
-$('#fd81btn').onclick=()=>{ renderFD81(); $('#fd81modal').hidden=false; };
+$('#fd81btn').onclick=()=>{ evaluate(); renderFD81(); $('#fd81modal').hidden=false; };
 $('#fd81_close').onclick=$('#fd81_ok').onclick=closeAllModals;
 $('#fd81modal').addEventListener('click',e=>{ if(e.target===$('#fd81modal')) closeAllModals(); });
 ['personnel','material','product','waste'].forEach(k=>{

@@ -108,7 +108,7 @@
 
   /* ---------- buttons ---------- */
   .btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel-solid);color:var(--ink);
-    border:1px solid var(--line);padding:8px 13px;border-radius:var(--r-sm);font-size:12.5px;font-weight:600;
+    border:1px solid var(--line);padding:8px 13px;border-radius:var(--r-sm);font-size:12.5px;font-weight:600;white-space:nowrap;
     letter-spacing:-.005em;box-shadow:var(--sh-btn);transition:background .13s,border-color .13s,box-shadow .13s,color .13s,transform .06s}
   .btn:hover{background:var(--panel-hov);border-color:var(--line-hov);box-shadow:var(--sh-btn-h)}
   .btn:active{transform:translateY(.5px)}
@@ -220,7 +220,14 @@
   .brand-txt h1{font-family:var(--font-display);font-size:16.5px;margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.04;white-space:nowrap;color:var(--ink)}
   .brand-tag{font-size:8.5px;color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
   .hdr-ctrl{display:flex;align-items:center;gap:8px;flex:none}
-  .topbar>.iconbtn{flex:none}
+  .topbar>.iconbtn,.topbar>.btn{flex:none}
+  .topbar-scroll>*:not(.grow){flex:none}
+  /* ตัวเลือกรูปแบบยา: ชื่อยาว ๆ ไม่ให้ดันแถบจนล้น (รายการเต็มยังเห็นตอนเปิด dropdown) */
+  #form{max-width:260px;text-overflow:ellipsis}
+  /* จอแคบลง: ปุ่มรองเหลือแต่ไอคอน (มี tooltip + aria-label), ปุ่ม "ตรวจ GMP" คงข้อความไว้เสมอ */
+  @media (max-width:1440px){ .topbar-scroll .btn.ghost .lbl{display:none} .topbar-scroll .btn.ghost{padding:8px 10px} }
+  @media (max-width:1180px){ .brand-txt{display:none} #form{max-width:210px} }
+  @media (max-width:960px){ #form{max-width:150px} .topbar .minscore .m{display:none} .topbar .minscore{padding-right:5px} }
   .only-mobile{display:none!important}
   /* topbar compliance mirror — score stays visible from the back row */
   .minscore{display:inline-flex;align-items:center;gap:9px;flex:none;padding:4px 13px 4px 5px;border-radius:var(--pill);
@@ -334,9 +341,9 @@
   .insp-empty{font-size:11.5px;color:var(--muted);background:var(--panel2);border:1px dashed var(--line-hov);border-radius:var(--r-md);padding:13px;line-height:1.6;font-weight:500}
   .insp-head{font-size:13.5px;font-weight:800;margin-bottom:10px;color:var(--ink)}
   .insp-head small{color:var(--muted);font-weight:600}
-  .insp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .insp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}   /* minmax(0,…): ให้คอลัมน์หดได้ ไม่ล้นการ์ด */
   .insp-f{display:flex;flex-direction:column;gap:4px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:800}
-  .insp-f input,.insp-f select{background:var(--panel-solid);border:1px solid var(--line);border-radius:var(--r-xs);padding:6px 8px;font-size:12.5px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+  .insp-f input,.insp-f select{width:100%;min-width:0;background:var(--panel-solid);border:1px solid var(--line);border-radius:var(--r-xs);padding:6px 8px;font-size:12.5px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
   .insp-f input:focus,.insp-f select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--ring)}
   .insp-chk{flex-direction:row;align-items:center;gap:7px;text-transform:none;letter-spacing:0;font-size:11.5px;color:var(--ink2);grid-column:1/-1;background:var(--panel2);padding:8px 10px;border-radius:var(--r-xs);font-weight:600}
   .insp-chk input{width:auto;accent-color:var(--accent);width:16px;height:16px}
@@ -642,8 +649,8 @@
       <span class="grow"></span>
       <label class="fld" for="form"><span>รูปแบบยา</span><select id="form"></select></label>
       <div class="seg">
-        <button class="btn ghost" id="scaffold" title="โหลดผังตัวอย่างที่ยังไม่ผ่าน GMP แล้วลองหาและแก้จุดผิด"><svg class="ico"><use href="#i-scaffold"/></svg>ผังเริ่มต้น</button>
-        <button class="btn ghost" id="reset" title="ล้างผังทั้งหมด"><svg class="ico"><use href="#i-restart"/></svg>ล้าง</button>
+        <button class="btn ghost" id="scaffold" title="ผังเริ่มต้น — โหลดผังตัวอย่างที่ยังไม่ผ่าน GMP แล้วลองหาและแก้จุดผิด" aria-label="ผังเริ่มต้น"><svg class="ico"><use href="#i-scaffold"/></svg><span class="lbl">ผังเริ่มต้น</span></button>
+        <button class="btn ghost" id="reset" title="ล้างผังทั้งหมด" aria-label="ล้างผัง"><svg class="ico"><use href="#i-restart"/></svg><span class="lbl">ล้าง</span></button>
       </div>
       <div class="seg">
         <button class="iconbtn" id="export" title="บันทึกเป็นไฟล์ JSON" aria-label="บันทึกเป็นไฟล์ JSON"><svg class="ico"><use href="#i-save"/></svg></button>
@@ -651,11 +658,11 @@
         <button class="iconbtn" id="print" title="พิมพ์ / บันทึกเป็น PDF" aria-label="พิมพ์ / บันทึกเป็น PDF"><svg class="ico"><use href="#i-print"/></svg></button>
       </div>
       <div class="seg">
-        <button class="btn ghost" id="schedbtn" title="ตารางข้อมูลห้อง (F-D3-81 ข้อ 13/14)"><svg class="ico"><use href="#i-table"/></svg>ตาราง</button>
-        <button class="btn ghost" id="fd81btn" title="เช็คลิสต์ F-D3-81"><svg class="ico"><use href="#i-checklist"/></svg>F-D3-81</button>
+        <button class="btn ghost" id="schedbtn" title="ตารางข้อมูลห้อง (F-D3-81 ข้อ 13/14)" aria-label="ตารางข้อมูลห้อง"><svg class="ico"><use href="#i-table"/></svg><span class="lbl">ตาราง</span></button>
+        <button class="btn ghost" id="fd81btn" title="เช็คลิสต์ F-D3-81" aria-label="เช็คลิสต์ F-D3-81"><svg class="ico"><use href="#i-checklist"/></svg><span class="lbl">F-D3-81</span></button>
       </div>
-      <button class="btn primary" id="check"><svg class="ico"><use href="#i-shield-check"/></svg>ตรวจ GMP</button>
     </div>
+    <button class="btn primary" id="check"><svg class="ico"><use href="#i-shield-check"/></svg>ตรวจ GMP</button>
     <button class="minscore" id="minscore" title="คะแนน GMP — คลิกเพื่อไปที่รายการตรวจ" aria-label="คะแนน GMP compliance">
       <span class="ring" id="minscore_ring"><span id="minscore_val" class="tnum">0</span></span>
       <span class="m"><b id="minscore_pass" class="tnum">0/0</b><small>ผ่านเกณฑ์</small></span>
@@ -696,7 +703,7 @@
       </div>
       <div class="sech">ข้อมูลห้อง&nbsp;<span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">F-D3-81 ข้อ 13/14</span></div>
       <div id="inspector"></div>
-      <div class="sech">รายการตรวจ&nbsp;<span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">GMP ข้อ / PIC/S</span></div>
+      <div class="sech" id="rules-head">รายการตรวจ&nbsp;<span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">GMP ข้อ / PIC/S</span></div>
       <div class="rules-bar">
         <div class="rseg" role="group" aria-label="กรองรายการตรวจตามสถานะ">
           <button type="button" data-f="all" class="on">ทั้งหมด <span class="n tnum" id="rc_all">0</span></button>
@@ -2080,7 +2087,16 @@ $('#reset').onclick=()=>{ pushHistory(); state.placed=[]; state.doors=[]; clearF
 $('#scaffold').onclick=loadScaffold;
 $('#export').onclick=exportJSON;
 $('#print').onclick=()=>window.print();
-$('#check').onclick=()=>{ evaluate(); $('#rules').scrollIntoView({behavior:'smooth'}); };
+// เปิดแผงผลตรวจ (ถ้ายุบอยู่) แล้วเลื่อนให้หัว "รายการตรวจ" อยู่ใต้การ์ดคะแนนที่ติดหัวพอดี — ไม่ให้การ์ดบังตัวกรอง/รายการแรก
+function showRules(){
+  ['dock-col','dock-right'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.remove('collapsed'); });
+  const body=document.querySelector('#dock-right .dock-body'), score=document.querySelector('#dock-right .score'), head=document.getElementById('rules-head');
+  if(!body||!head) return;
+  const delta=head.getBoundingClientRect().top-body.getBoundingClientRect().top;
+  const pad=parseFloat(getComputedStyle(body).paddingTop)||0;   // การ์ด sticky ติดที่ขอบ padding ของกล่องเลื่อน
+  body.scrollBy({top: delta-pad-(score?score.offsetHeight:0)-12, behavior:'smooth'});
+}
+$('#check').onclick=()=>{ evaluate(); showRules(); };
 $('#del').onclick=delSel; $('#rotate').onclick=rotateSel; $('#undo').onclick=undo;
 $('#zoomin').onclick=()=>{ zoom+=.1; applyZoom(); };
 $('#zoomout').onclick=()=>{ zoom-=.1; applyZoom(); };
@@ -2146,10 +2162,7 @@ document.querySelectorAll('.rseg button').forEach(b=>b.onclick=()=>{
   applyRulesFilter();
 });
 /* compliance mirror → jump to the rules list (expand the panel if tucked away) */
-$('#minscore').onclick=()=>{
-  ['dock-col','dock-right'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.remove('collapsed'); });
-  const r=$('#rules'); if(r) r.scrollIntoView({behavior:'smooth',block:'nearest'});
-};
+$('#minscore').onclick=showRules;
 
 /* ---------- palette search ---------- */
 $('#palette_q').addEventListener('input',e=>{ paletteQuery=e.target.value; $('#psearch').classList.toggle('has-q',!!paletteQuery.trim()); applyPaletteFilter(); });

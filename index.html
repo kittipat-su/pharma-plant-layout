@@ -372,6 +372,12 @@
   .rule .detail{color:var(--ink2);font-size:11.5px;font-weight:500;margin-top:2px}
   .rule.na{opacity:.62}
   .rules-empty{font-size:11.5px;color:var(--muted);text-align:center;padding:16px 8px;font-weight:500}
+  .rule .ed{display:inline-block;font-size:10px;color:var(--muted);border:1px dashed var(--line-hov);padding:1px 6px;border-radius:6px;margin:5px 0 0 5px;font-weight:600;cursor:help}
+  .refnote{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:9px}
+  .refnote summary{cursor:pointer;font-weight:700;color:var(--ink2)}
+  .refnote ul{margin:6px 0 0;padding-left:16px}
+  .refnote li{margin:4px 0}
+  .refnote b{color:var(--ink2)}
 
   /* ============================================================
      BOTTOM TOOL DOCK (Shapr3D signature)
@@ -712,6 +718,14 @@
         </div>
       </div>
       <div id="rules"></div>
+      <details class="refnote" id="refnote">
+        <summary>ที่มาของเลขอ้างอิง</summary>
+        <ul>
+          <li><b>ข้อ …</b> — เลขข้อตามคู่มือ GMP PIC/S ของ อย. พ.ศ. 2554 ใช้สอนเทียบคู่กับเลข PIC/S (หลักเกณฑ์ฉบับ 2554 ถูกยกเลิกแล้ว)</li>
+          <li><b>PIC/S 3.x</b> — PIC/S GMP Guide PE 009 Part I บทที่ 3 · กฎหมายปัจจุบัน: ประกาศกระทรวงสาธารณสุข เรื่อง กำหนดหลักเกณฑ์และวิธีการในการผลิตยา ตามกฎหมายว่าด้วยยา พ.ศ. 2569 (ราชกิจจานุเบกษา 3 ก.ค. 2569) ให้ใช้ PIC/S PE 009-17</li>
+          <li><b>Annex 1 §…</b> — เลขตาม Annex 1 ฉบับ 2022 · ประเทศไทยใช้ Annex 1 ฉบับเดิม (PE 009-16) ถึง 31 ธ.ค. 2572 และใช้ฉบับ 2022 ตั้งแต่ 1 ม.ค. 2573 (ประกาศฯ พ.ศ. 2569 ข้อ 3(1))</li>
+        </ul>
+      </details>
     </div>
   </aside>
   </div>
@@ -1209,7 +1223,7 @@ function buildRules(){
       return miss.length?{s:'warn',d:'ยังขาด: '+miss.map(id=>ROOMS[id].th).join(' · ')+' (ผังที่ยื่น อย. ต้องแสดง)'}:{s:'pass'};}});
 
   // ห้องล้าง (เปียก) ไม่ควรชนห้องสะอาดเกรดสูง — ประเมินแยกจากกฎความครบถ้วนด้านบน
-  R.push({cl:'PIC/S 3.36 · ห้องล้างไม่ชนห้องสะอาด', pr:'Safety', th:'ห้องล้างเครื่องมือ (เปียก) ไม่เปิดตรงสู่ห้องสะอาดเกรด A/B — งานล้างต้องไม่เป็นแหล่งปนเปื้อน',
+  R.push({cl:'PIC/S 3.37 · ห้องล้างไม่ชนห้องสะอาด', pr:'Safety', th:'ห้องล้างเครื่องมือ (เปียก) ไม่เปิดตรงสู่ห้องสะอาดเกรด A/B — งานล้างต้องไม่เป็นแหล่งปนเปื้อน',
     run:()=>{ if(!has('eq_wash')) return {s:'na'};
       const bad=[...new Set(state.placed.filter(p=>{ const c=computeEnv(p).cls; return (c==='A'||c==='B') && rectsOf('eq_wash').some(w=>touching(w,p)); }).map(p=>p.id))];
       return bad.length?{s:'warn',d:'ห้องล้างเครื่องมือ (เปียก) ติดห้องสะอาดเกรด A/B โดยตรง — ควรมีแอร์ล็อก/ทางเดินคั่น',rooms:['eq_wash',...bad]}:{s:'pass'};}});
@@ -1343,6 +1357,12 @@ function buildRules(){
         const bad=[...new Set(items.filter(p=>{ const rank=classRank(computeEnv(p).cls);
           return p.id==='isolator' ? rank<gradeRank.D : rank<(f.aseptic?gradeRank.C:gradeRank.D); }).map(p=>p.id))];
         return bad.length?{s:'fail',d:'พื้นหลังต่ำกว่าเกณฑ์ขั้นต่ำ — ไอโซเลเตอร์ ≥ D, BFS ปลอดเชื้อ ≥ C (ฆ่าเชื้อขั้นสุดท้าย ≥ D)',rooms:bad}:{s:'pass'};}});
+
+    // ชั่ง/จ่ายสำหรับกระบวนการปลอดเชื้อ ต้องอย่างน้อยเกรด C (Annex 1 2022 §8.10; PI 058-1 Q&A 8.10: เกรด D + ตู้ LAF ไม่พอ)
+    if(f.aseptic) R.push({cl:'Annex 1 §8.10 · ห้องชั่ง/จ่าย aseptic', pr:'Safety', th:'ห้องชั่ง/จ่ายวัตถุดิบสำหรับกระบวนการปลอดเชื้อ (aseptic) ต้องเป็นอย่างน้อยเกรด C',
+      run:()=>{ if(!has('dispensing')) return {s:'na'};
+        const bad=state.placed.some(p=>p.id==='dispensing' && classRank(computeEnv(p).cls)<gradeRank.C);
+        return bad?{s:'warn',d:'ตั้ง Class ของห้องชั่ง/จ่ายเป็น C ขึ้นไปใน “ข้อมูลห้อง” — ห้องเกรด D ที่มีตู้ LAF ยังไม่พอ',rooms:['dispensing']}:{s:'pass'};}});
 
     // (9) การปิดจุกขวดปลอดเชื้อ (capping) เป็นจุดวิกฤต ควรอยู่ใต้อากาศเกรด A (RABS/UDAF)
     if(f.aseptic) R.push({cl:'ข้อ 427, 426 / Annex 1 §8.27 · ปิดจุก (RABS)', pr:'Safety', th:'การปิดจุก (capping) ในกระบวนการปลอดเชื้อ ควรอยู่ภายใต้อากาศเกรด A (RABS/UDAF)',
@@ -1848,7 +1868,9 @@ function renderRules(){
     const ic={pass:'✓',fail:'✕',warn:'!',na:'–'}[r.s];
     const hint = r.d ? `<div class="detail">${r.d}</div>` : (r.s==='na'?'<div class="detail">ยังไม่ประเมิน — วางห้องที่เกี่ยวข้องก่อน</div>':'');
     const pr = r.pr?`<span class="pr">${r.pr}</span>`:'';
-    d.innerHTML=`<div class="ic">${ic}</div><div><div>${r.th}</div>${hint}<span class="cl">${r.cl}</span>${pr}</div>`;
+    // เลข § ของ Annex 1 เป็นของฉบับ 2022 — ไทยใช้ฉบับเดิมถึง 31 ธ.ค. 2572 (ประกาศ สธ. 2569 ข้อ 3(1))
+    const ed = /Annex 1 §/.test(r.cl) ? `<span class="ed" title="เลข § ตาม Annex 1 ฉบับ 2022 — ประเทศไทยใช้ Annex 1 ฉบับเดิม (PE 009-16) ถึง 31 ธ.ค. 2572 และใช้ฉบับ 2022 ตั้งแต่ 1 ม.ค. 2573 (ประกาศ สธ. พ.ศ. 2569 ข้อ 3(1))">Annex 1 ฉบับ 2022 · ไทยใช้ 1 ม.ค. 2573</span>` : '';
+    d.innerHTML=`<div class="ic">${ic}</div><div><div>${r.th}</div>${hint}<span class="cl">${r.cl}</span>${pr}${ed}</div>`;
     if(r.s==='fail'){ const rooms=(r.rooms||[]).filter(id=>state.placed.some(pp=>pp.id===id));
       if(rooms.length){ d.title='คลิกเพื่อไปที่ห้องที่เกี่ยวข้องบนผัง'; d.onclick=()=>flashFail(rooms); }
       else d.style.cursor='default'; }

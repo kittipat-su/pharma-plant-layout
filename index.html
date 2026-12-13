@@ -373,6 +373,11 @@
   .rule.na{opacity:.62}
   .rules-empty{font-size:11.5px;color:var(--muted);text-align:center;padding:16px 8px;font-weight:500}
   .rule .ed{display:inline-block;font-size:10px;color:var(--muted);border:1px dashed var(--line-hov);padding:1px 6px;border-radius:6px;margin:5px 0 0 5px;font-weight:600;cursor:help}
+  /* แถว info: ข้อกำหนด Annex 1 (2022) ที่ยังไม่มีผล — แสดงอย่างเดียว ไม่นับคะแนน */
+  .rule.info{background:var(--panel-solid);border:1px dashed var(--line-hov);box-shadow:none}
+  .rule.info .ic{background:var(--accent-2)} .rule.info.i-pass .ic{background:var(--ok)} .rule.info.i-na .ic{background:var(--na)}
+  .rule.info.i-na{opacity:.62}
+  .rule .nb{display:inline-block;font-size:10px;color:var(--accent-2);border:1px dashed var(--accent-2);padding:1px 6px;border-radius:6px;margin:5px 0 0 5px;font-weight:700;cursor:help}
   .refnote{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:9px}
   .refnote summary{cursor:pointer;font-weight:700;color:var(--ink2)}
   .refnote ul{margin:6px 0 0;padding-left:16px}
@@ -713,7 +718,7 @@
       </div>
       <div class="sech">ข้อมูลห้อง&nbsp;<span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">F-D3-81 ข้อ 13/14</span></div>
       <div id="inspector"></div>
-      <div class="sech" id="rules-head">รายการตรวจ&nbsp;<span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">GMP ข้อ / PIC/S</span></div>
+      <div class="sech" id="rules-head">รายการตรวจ&nbsp;<span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">PIC/S · Annex 1</span></div>
       <div class="rules-bar">
         <div class="rseg" role="group" aria-label="กรองรายการตรวจตามสถานะ">
           <button type="button" data-f="all" class="on">ทั้งหมด <span class="n tnum" id="rc_all">0</span></button>
@@ -725,9 +730,14 @@
       <details class="refnote" id="refnote">
         <summary>ที่มาของเลขอ้างอิง</summary>
         <ul>
-          <li><b>ข้อ …</b> — เลขข้อตามคู่มือ GMP PIC/S ของ อย. พ.ศ. 2554 ใช้สอนเทียบคู่กับเลข PIC/S (หลักเกณฑ์ฉบับ 2554 ถูกยกเลิกแล้ว)</li>
-          <li><b>PIC/S 3.x</b> — PIC/S GMP Guide PE 009 Part I บทที่ 3 · กฎหมายปัจจุบัน: ประกาศกระทรวงสาธารณสุข เรื่อง กำหนดหลักเกณฑ์และวิธีการในการผลิตยา ตามกฎหมายว่าด้วยยา พ.ศ. 2569 (ราชกิจจานุเบกษา 3 ก.ค. 2569) ให้ใช้ PIC/S PE 009-17</li>
-          <li><b>Annex 1 §…</b> — เลขตาม Annex 1 ฉบับ 2022 · ประเทศไทยใช้ Annex 1 ฉบับเดิม (PE 009-16) ถึง 31 ธ.ค. 2572 และใช้ฉบับ 2022 ตั้งแต่ 1 ม.ค. 2573 (ประกาศฯ พ.ศ. 2569 ข้อ 3(1))</li>
+          <li><b>PIC/S 3.x · 5.x</b> — PIC/S GMP Guide PE 009-17 Part I (บทที่ 3 สถานที่และอุปกรณ์ · บทที่ 5 การผลิต) ตามประกาศกระทรวงสาธารณสุข เรื่อง กำหนดหลักเกณฑ์และวิธีการในการผลิตยา ตามกฎหมายว่าด้วยยา พ.ศ. 2569 ข้อ 3</li>
+          <li><b>5.21 (x)</b>, <b>3.6 (ii)</b> — ข้อย่อยในวงเล็บ เช่น PIC/S 5.21 (i)–(xiii) คือมาตรการทางเทคนิคกันปนเปื้อนข้าม ((x) = แอร์ล็อกและ pressure cascade) · <b>Table N</b> — ตารางใน Annex 1 ฉบับ 2022</li>
+          <li><b>Annex 1 §N</b> — PE 009-16 Annex 1 (ยาปราศจากเชื้อ) ซึ่งใช้ถึง 31 ธ.ค. 2572 ตามประกาศฯ พ.ศ. 2569 ข้อ 3(1)</li>
+          <li><b>(2022) §x.y</b> — Annex 1 ฉบับ 2022 ใน PE 009-17 ซึ่งใช้ตั้งแต่ 1 ม.ค. 2573 แสดงคู่กันเพื่อเตรียมการเปลี่ยนผ่าน</li>
+          <li><b>F-D3-81 ข้อ …</b> — เลขข้อของแบบ F-D3-81</li>
+          <li><b>คำอธิบาย อย.</b> — รายละเอียดที่มาจากคำอธิบายในคู่มือ GMP ของ อย. ไม่ได้อยู่ในตัวบท PIC/S โดยตรง แสดงคู่กับข้อ PIC/S ที่ใกล้ที่สุด</li>
+          <li><b>ไม่นับคะแนน</b> — ข้อกำหนดใหม่ของ Annex 1 ฉบับ 2022 ที่ยังไม่มีผล แสดงเพื่อเตรียมการ ไม่รวมในคะแนน</li>
+          <li>เลข “ข้อ 30–61” และ “ข้อ 308–434” ในเอกสารเดิม (คู่มือ GMP PIC/S ของ อย. พ.ศ. 2554) เทียบได้เป็น PIC/S 3.(N−29) และ Annex 1 §(N−307)</li>
         </ul>
       </details>
     </div>
@@ -897,6 +907,7 @@ const ROOMS = {
   gowning_b:   {th:'เปลี่ยนชุดเข้า B', en:'Gowning →B', z:'air', w:2,h:1, grade:'B'},
   degowning:   {th:'ถอดชุด/ทางออก (De-gowning)', en:'De-gowning exit', z:'air', w:2,h:1, grade:'C'},
   isolator:    {th:'ไอโซเลเตอร์ (Grade A ภายใน)', en:'Isolator', z:'white', w:3,h:2, grade:'D'},
+  rabs:        {th:'RABS (Grade A ภายใน · ห้อง B)', en:'RABS filling', z:'white', w:3,h:2, grade:'A', bg:'B'},   // แบบเดียวกับ fill_asept: โซน A (UDAF) ภายใน · ห้อง = background ซึ่ง RABS ไม่ใช่ sealed system จึงต้อง ≥ B
   bfs:         {th:'Blow-Fill-Seal', en:'BFS', z:'white', w:3,h:2, grade:'C'},
   // beta-lactam (สายเฉพาะ + containment)
   bl_granul:   {th:'แกรนูล β-lactam', en:'β-lactam granulation', z:'grey', w:3,h:2, bl:true, ded:'bl', containment:true},
@@ -959,7 +970,7 @@ const RICON = {
   corridor:'r-corridor', pal:'r-gown', mal:'r-hatch', passbox:'r-hatch', gowning:'r-gown', dedust:'r-hatch', qc_gown:'r-gown',
   qc_chem:'r-flask', qc_micro:'r-micro', qc_instr:'r-instr', retained:'r-retain', qc_receipt:'r-inbound',
   flam_store:'r-store', potent_store:'r-locker', cold_store:'r-freeze', laundry:'r-gown',
-  isolator:'r-vial', bfs:'r-bottle',
+  isolator:'r-vial', rabs:'r-vial', bfs:'r-bottle',
   change_room:'r-locker', toilet:'r-toilet', canteen:'r-food', office:'r-office',
   ahu:'r-fan', water_sys:'r-water', workshop:'r-wrench', waste:'r-waste'
 };
@@ -980,11 +991,11 @@ const FORMS = {
     prod:['mix_semi','fill_tube'],
     rooms:[...CORE_STORE,'mix_semi','fill_tube',...CORE_SUP]},
   sterile_term: {name:'ยาปราศจากเชื้อ — ฆ่าเชื้อขั้นสุดท้าย', sterile:true,
-    prod:['comp_ster','fill_term','capping','autoclave'],   // ปิดผนึกในภาชนะสุดท้ายก่อน แล้วจึงฆ่าเชื้อขั้นสุดท้าย (Annex 1 glossary, §8.21)
+    prod:['comp_ster','fill_term','capping','autoclave'],   // ปิดผนึกในภาชนะสุดท้ายก่อน แล้วจึงฆ่าเชื้อขั้นสุดท้าย (Annex 1 §110 · (2022) Glossary "Terminal Sterilisation")
     rooms:[...CORE_STORE,'comp_ster','fill_term','capping','autoclave','gowning_d','gowning_c','degowning','bfs',...CORE_SUP]},
   sterile_asept: {name:'ยาปราศจากเชื้อ — กระบวนการปลอดเชื้อ (Aseptic)', sterile:true, aseptic:true,
     prod:['comp_ster','filtration','fill_asept','lyo','capping'],
-    rooms:[...CORE_STORE,'comp_ster','filtration','fill_asept','lyo','capping','gowning_d','gowning_c','gowning_b','degowning','isolator','bfs',...CORE_SUP]},
+    rooms:[...CORE_STORE,'comp_ster','filtration','fill_asept','lyo','capping','gowning_d','gowning_c','gowning_b','degowning','rabs','isolator','bfs',...CORE_SUP]},
   betalactam: {name:'β-lactam เฉพาะสาย (Dedicated)', sterile:false, dedicated:true, dedGroup:'bl',
     prod:['bl_granul','bl_compress','bl_pack'],
     rooms:[...CORE_STORE,'bl_granul','bl_compress','bl_pack','bl_airlock',...CORE_SUP]},
@@ -1014,8 +1025,17 @@ let state = { form:'osd', placed:[], doors:[], sel:null, step:0, uid:1, history:
    GEOMETRY / ENGINE
    ============================================================ */
 function prodIds(){ return FORMS[state.form].prod; }
-function rectsOf(id){ return state.placed.filter(p=>p.id===id); }
+// ห้องที่ทำหน้าที่แทนกัน: RABS = สายบรรจุปลอดเชื้อ (Grade A ในห้อง B) จึงนับเป็น fill_asept ในกฎของสายผลิต
+// (isolator ไม่อยู่ที่นี่ เพราะไม่ต้องเข้าผ่าน gowning B — ดู stepIds())
+const ALIAS = {fill_asept:['rabs']};
+const aliasOf = id => [id, ...(ALIAS[id]||[])];
+function rectsOf(id){ const ids=aliasOf(id); return state.placed.filter(p=>ids.includes(p.id)); }
 function has(id){ return rectsOf(id).length>0; }
+// ไฮไลต์/กระพริบ: ถ้ามีห้อง id นั้นจริงบนผัง ใช้ตัวมันเอง ไม่งั้นขยายเป็นห้องที่ทำหน้าที่แทน (เช่น มีแต่ RABS → ไฮไลต์ RABS)
+function placedIdsFor(x){ return state.placed.some(p=>p.id===x) ? [x] : aliasOf(x); }
+// ขั้นผลิตที่ใช้เทคโนโลยีอื่นแทนได้: ขั้นบรรจุปลอดเชื้อทำใน isolator ได้ (isolator ไม่อยู่ใน ALIAS เพราะไม่ต้องเข้าผ่าน gowning B)
+function stepIds(id){ return (id==='fill_asept' && FORMS[state.form].aseptic) ? ['fill_asept','isolator'] : [id]; }
+function hasStep(id){ return stepIds(id).some(has); }
 function touching(a,b){
   const ax2=a.x+a.w, ay2=a.y+a.h, bx2=b.x+b.w, by2=b.y+b.h;
   const ovX = a.x<bx2 && b.x<ax2, ovY = a.y<by2 && b.y<ay2;
@@ -1030,8 +1050,11 @@ function adjIds(idA,idB){
   return false;
 }
 function adjAny(id,list){ return list.some(x=>x!==id && adjIds(id,x)); }
-// ห้องผลิตทุกห้องที่วางแล้ว
-function placedProd(){ return prodIds().filter(has); }
+// id ของห้องจริงบนผัง (p.id) ของ id ตรรกะ ที่ติดห้องใดใน list — ใช้รายงานห้องที่ผิดจริง (เช่น RABS ไม่ใช่ fill_asept)
+function adjReal(id,list){ const others=list.filter(x=>x!==id).flatMap(rectsOf);
+  return [...new Set(rectsOf(id).filter(a=>others.some(b=>b!==a&&touching(a,b))).map(a=>a.id))]; }
+// ห้องผลิตทุกห้องที่วางแล้ว (ขั้นบรรจุปลอดเชื้อนับ isolator ด้วย)
+function placedProd(){ return [...new Set(prodIds().flatMap(id=>stepIds(id).filter(has)))]; }
 // ห้องผลิตห้องใดห้องหนึ่งติดกับกลุ่ม list ไหม
 function prodAdjAny(list){ return placedProd().some(pid=>adjAny(pid,list)); }
 // มี "ทางเดินชุดเดียวที่เชื่อมต่อกัน" แตะทั้งกลุ่ม A และกลุ่ม B ไหม
@@ -1093,18 +1116,28 @@ const CLASS_DEFAULTS = {
   C:{dP:30,T:22,RH:50,ach:20,airflow:'turbulent',lux:400},
   D:{dP:15,T:22,RH:50,ach:12,airflow:'turbulent',lux:300},
 };
-// ห้องที่มีฝุ่นฟุ้ง (ต้องมีระบบดูดฝุ่น ข้อ 42/43)
+// ห้องที่มีฝุ่นฟุ้ง (ต้องมีระบบดูดฝุ่น PIC/S 3.13–3.14)
 const DUST = new Set(['dispensing','sampling','granulation','drying','blending','compression','coating','primary_pack','capping','bl_granul','bl_compress','bl_pack','hm_granul','hm_compress','hm_pack','cy_pack','mix_semi']);
-// ห้องเปียก (มีอ่างล้าง/ท่อระบายน้ำโดยปริยาย — ห้ามในเกรด A/B ข้อ 357)
+// ห้องเปียก (มีอ่างล้าง/ท่อระบายน้ำโดยปริยาย — ห้ามในเกรด A/B Annex 1 §50)
 const WET = new Set(['eq_wash','laundry','toilet','qc_chem','qc_micro']);
 const CLASS_OPTS = ['A','B','C','D','CNC','—'];
 function classRank(c){ return gradeRank[c]||0; }
 // เกรดของ "ห้อง" สำหรับ cascade/ความดัน: ห้อง A in B ใช้เกรดพื้นหลัง (B) — โซน A เป็นตู้ UDAF ภายในห้อง
 function bgGrade(id){ const r=ROOMS[id]||{}; return r.bg||r.grade; }
+// ยาปราศจากเชื้อ: ห้องที่วัตถุดิบ/ส่วนประกอบ/ชิ้นส่วนสัมผัสผลิตภัณฑ์สัมผัสอากาศ ใช้ Grade D เป็นค่าเริ่มต้น — นิสิตปรับเองได้ใน “ข้อมูลห้อง”
+// ฐานของเกรด D: Annex 1 §28 (เตรียมส่วนประกอบ/ผลิตภัณฑ์ส่วนใหญ่ ≥ D · ฆ่าเชื้อขั้นสุดท้าย) · §31 (ส่วนประกอบหลังล้าง ≥ D)
+//   · (2022) Table 3 (เตรียมสารละลาย/ส่วนประกอบ = D) · Table 4 (ล้างอุปกรณ์ / จัดการอุปกรณ์หลังล้าง = D)
+// aseptic: (2022) §8.10 Table 4 ให้ชั่ง/จ่าย/สุ่มตัวอย่างสำหรับสารละลายที่จะกรอง เป็นเกรด C — ค่าเริ่มต้น D ของห้องชั่งจึงตั้งใจให้กฎ
+//   "ห้องชั่ง/จ่าย aseptic" เตือนจนกว่านิสิตตั้งเป็น C (ห้องสุ่มตัวอย่างแสดงเป็นแถว (2022) ไม่นับคะแนน)
+// MAL: D = ขั้นแรกของแอร์ล็อกวัตถุดิบ — (2022) §4.12 ให้ขั้นสุดท้ายเท่ากับห้องที่เข้าไป (แถว (2022) ไม่นับคะแนน)
+// WHO TRS 1019 Annex 2 Table A2.1 (Level 3) ใช้อธิบายการจัดกลุ่มห้องเท่านั้น — เป็นแนวทาง HVAC ของยาไม่ปราศจากเชื้อ ไม่ได้กำหนดเกรด D
+const STERILE_L3_DEFAULT_D = new Set(['dispensing','sampling','eq_wash','eq_store','mal']);
+function defaultGrade(id){ const r=ROOMS[id]||{}; if(r.grade) return r.grade; const f=FORMS[state.form]; return (f&&f.sterile&&STERILE_L3_DEFAULT_D.has(id))?'D':undefined; }
 function computeEnv(p){
-  const r=ROOMS[p.id]||{}, g=r.grade, e=p.env||{};
+  const r=ROOMS[p.id]||{}, g=defaultGrade(p.id), e=p.env||{};
   // ถ้านิสิตตั้ง class เอง ให้ค่าเริ่มต้นอื่น ๆ (dP/T/RH/ACH/airflow/lux) ตามเกรดนั้น ไม่ใช่เกรดคงที่ของห้อง
-  const effG = (e.cls && CLASS_DEFAULTS[e.cls]) ? e.cls : g;
+  // ตั้งเป็น CNC/— เอง = ไม่ใช้ค่าเริ่มต้นของเกรดใดเลย (ความดันอ้างอิง 0 Pa · ห้อง containment −15 Pa)
+  const effG = e.cls ? (CLASS_DEFAULTS[e.cls]?e.cls:null) : g;
   const base = effG?CLASS_DEFAULTS[effG]:null;
   // ห้อง A in B (ยังไม่ได้ตั้ง class เอง): ความดันห้อง = ของเกรดพื้นหลัง B
   const roomG = (!e.cls && r.bg) ? r.bg : effG, pbase = roomG?CLASS_DEFAULTS[roomG]:null;
@@ -1115,9 +1148,10 @@ function computeEnv(p){
     roomCls: (!e.cls && r.bg) ? r.bg : cls,   // เกรดของตัวห้อง ใช้เทียบ pressure cascade
     T:   num(e.T, base?base.T:''),
     RH:  num(e.RH, base?base.RH:''),
-    dP:  num(e.dP, pbase?pbase.dP:roomPressure(p.id)),
+    dP:  num(e.dP, pbase?pbase.dP:(e.cls?(r.containment?-15:0):roomPressure(p.id))),
     ach: num(e.ach, base?base.ach:''),
-    airflow: e.airflow || (effG==='A'?'UDAF':'turbulent'),   // เกรด A (ตามผังหรือที่ตั้ง class=A) → UDAF โดยปริยาย
+    // เกรด A (ตามผังหรือที่ตั้ง class=A) → UDAF โดยปริยาย · ห้อง A in B (fill_asept/lyo/RABS) โซน A ภายในเป็น UDAF เสมอ แม้ตั้ง class ของห้องเป็นเกรดพื้นหลัง
+    airflow: e.airflow || ((effG==='A' || (r.grade==='A' && r.bg))?'UDAF':'turbulent'),
     dust: e.dust!=null? !!e.dust : DUST.has(p.id),
     drain: e.drain!=null? !!e.drain : WET.has(p.id),
     ahu: e.ahu || '',
@@ -1125,77 +1159,104 @@ function computeEnv(p){
   };
 }
 function setEnv(p,f,v){ if(!p.env) p.env={}; p.env[f]=v; }
+// เกรดของ "ตัวห้อง" สำหรับกฎ cascade/ΔP/แอร์ล็อก: class ที่นิสิตตั้งใน “ข้อมูลห้อง” > เกรดคงที่ของห้อง > defaultGrade()
+// ห้อง A in B นับเป็นเกรดพื้นหลังเสมอ (แม้ตั้ง class = A) · นอก A–D (CNC/—/?) คืน undefined = ไม่นำมาเทียบ
+// ยกเว้นห้องที่มีเกรดคงที่: ตั้ง CNC/— เองยังนับเป็นเกรดคงที่ (ไม่หลุดจากการเทียบ) — กฎไล่เกรดแจ้งว่าตั้ง class ต่ำกว่าเกณฑ์
+function cascadeCls(p){ const r=ROOMS[p.id]||{}, c=computeEnv(p).roomCls, v=(r.bg&&c==='A')?r.bg:c; return gradeRank[v]?v:(r.grade?bgGrade(p.id):undefined); }
+// คู่ห้องที่ต่อกันแบบปิด (closed transfer) ไม่ถือเป็นห้องเปิดถึงกัน: ไอโซเลเตอร์ป้อนเข้าเครื่องทำแห้งเยือกแข็งโดยตรง
+function sealedPair(a,b){ return (a.id==='isolator'&&b.id==='lyo')||(a.id==='lyo'&&b.id==='isolator'); }
+// แอร์ล็อกขั้นสุดท้าย (Annex 1 §51 · (2022) §4.12): เกรดของแอร์ล็อก (at rest) ต้องเท่ากับห้องที่เข้าไป
+// "ห้องที่เข้าไป" = ห้องข้างเคียงที่เกรดสูงสุด (A–D) ที่ไม่ใช่แอร์ล็อกขั้นอื่น (ทางเดินนับเป็นห้อง)
+// คืน null เมื่อไม่มีแอร์ล็อกใน ids ที่ติดห้องเกรด A–D เลย (= ยังไม่ประเมิน)
+function airlockStageGaps(ids){
+  let any=false; const gaps=[];
+  const stage=q=>AIRLOCKS.includes(q.id)&&q.id!=='corridor'&&!isOverlay(q.id);
+  state.placed.filter(p=>ids.includes(p.id)).forEach(a=>{ let dest=null, dr=0;
+    if(!cascadeCls(a)) return;   // แอร์ล็อกที่ไม่มีเกรด (PAL/ห้องเปลี่ยนชุดทั่วไปที่ยังไม่ตั้ง class) ประเมินไม่ได้
+    // ขั้นกลาง: ติดขั้นถัดไป "ในชุดเดียวกัน" ที่เกรดสูงกว่า (เช่น gowning D → gowning C) — ห้องถอดชุด/MAL ไม่นับเป็นขั้นถัดไปของห้องเปลี่ยนชุด
+    if(state.placed.some(q=>q!==a && stage(q) && ids.includes(q.id) && touching(a,q) && classRank(cascadeCls(q))>classRank(cascadeCls(a)))) return;
+    state.placed.forEach(q=>{ if(q===a || isOverlay(q.id) || stage(q) || !touching(a,q)) return;
+      const rk=classRank(cascadeCls(q)); if(rk>dr){ dr=rk; dest=q; } });
+    if(!dest) return; any=true;
+    if(classRank(cascadeCls(a))<dr) gaps.push({a,dest});
+  });
+  return any?gaps:null;
+}
+const gapText=g=>ROOMS[g.a.id].th+' ('+(cascadeCls(g.a)||computeEnv(g.a).cls)+') → '+ROOMS[g.dest.id].th+' ('+cascadeCls(g.dest)+')';
 
 /* ---------- กฎ (คืน pass/fail/warn/na) ---------- */
 function buildRules(){
   const f = FORMS[state.form], R=[];
 
   // ผังต้องไม่ซ้อนกัน — กันการ "โกง" ด้วยการวางห้องทับกัน
-  R.push({cl:'ข้อ 37 / PIC/S 3.8 · ผังต้องไม่ซ้อนกัน', pr:'Space Utilization', th:'ห้องไม่วางซ้อนทับกัน — แต่ละพื้นที่ต้องแยกกายภาพ',
+  R.push({cl:'PIC/S 3.8 · ผังต้องไม่ซ้อนกัน', pr:'Space Utilization', th:'ห้องไม่วางซ้อนทับกัน — แต่ละพื้นที่ต้องแยกกายภาพ',
     run:()=>{ const ov=overlappingIds(); return ov.length?
       {s:'fail',d:'มีห้องวางทับกัน แต่ละห้องต้องเป็นพื้นที่แยกจากกัน (ลากให้ไม่ทับ)',rooms:ov}:{s:'pass'}; }});
 
-  R.push({cl:'ข้อ 47, 50, 52 / PIC/S 3.18, 3.21, 3.23', pr:'Overall Integration', th:'มีพื้นที่จัดเก็บครบ: กักกัน / ปล่อยผ่าน / ของไม่ผ่าน',
+  R.push({cl:'PIC/S 3.18, 3.21, 3.23', pr:'Overall Integration', th:'มีพื้นที่จัดเก็บครบ: กักกัน / ปล่อยผ่าน / ของไม่ผ่าน',
     run:()=> (has('quarantine')&&has('released')&&has('rejected'))?{s:'pass'}:
        {s:'fail',d:'ต้องแยกพื้นที่วัตถุดิบตามสถานะ เพื่อกัน mix-up'}});
 
   // ความครบถ้วน — กันการ "โกง" ด้วยการลบห้องผลิตออก
-  R.push({cl:'ข้อ 36 · ความครบถ้วนของผัง', pr:'Overall Integration', th:'วางห้องผลิตครบทุกขั้นตามรูปแบบยา',
-    run:()=>{ const miss=prodIds().filter(id=>!has(id));
+  R.push({cl:'PIC/S 3.7 · ความครบถ้วนของผัง', pr:'Overall Integration', th:'วางห้องผลิตครบทุกขั้นตามรูปแบบยา',
+    run:()=>{ const miss=prodIds().filter(id=>!hasStep(id));   // บรรจุใน isolator แทน A in B ได้ (stepIds)
       return miss.length?{s:'fail',d:'ยังขาดห้องผลิต: '+miss.map(id=>ROOMS[id].th).join(', ')}:{s:'pass'}; }});
 
-  R.push({cl:'ข้อ 47, 52 / PIC/S 3.18, 3.23', pr:'Safety', th:'ของไม่ผ่าน (Rejected) แยกจากคลังปล่อยผ่าน',
+  R.push({cl:'PIC/S 3.18, 3.23', pr:'Safety', th:'ของไม่ผ่าน (Rejected) แยกจากคลังปล่อยผ่าน',
     run:()=> (!has('rejected')||!has('released'))?{s:'na'}:
        (!adjIds('rejected','released')?{s:'pass'}:{s:'warn',d:'ควรกันบริเวณ/แยกให้ชัด',rooms:['rejected','released']})});
 
-  R.push({cl:'ข้อ 42, 41 · แอร์ล็อก', pr:'Smooth Flow', th:'ห้องชั่ง/จ่ายวัตถุดิบ เข้าถึงผ่านแอร์ล็อก',
+  R.push({cl:'PIC/S 3.13, 3.14, 5.21 (x) · แอร์ล็อก', pr:'Smooth Flow', th:'ห้องชั่ง/จ่ายวัตถุดิบ เข้าถึงผ่านแอร์ล็อก',
     run:()=>{ if(!has('dispensing')) return {s:'na'};
       // ติดแอร์ล็อกอย่างเดียวไม่พอ — ต้องไม่ติดพื้นที่ทั่วไป/ภายนอก (black) โดยตรงด้วย
       const blk=BLACK.filter(b=>has(b)&&adjIds('dispensing',b));
       if(blk.length) return {s:'fail',d:'ห้องชั่งติดพื้นที่ทั่วไป/ภายนอกโดยตรง ('+blk.map(id=>ROOMS[id].th).join(', ')+') — ต้องมีแอร์ล็อกคั่น',rooms:['dispensing',...blk]};
       return adjAny('dispensing',AIRLOCKS)?{s:'pass'}:{s:'fail',d:'ต่อ MAL/ทางเดิน/ห้องเปลี่ยนชุดคั่น ไม่ให้เปิดตรงสู่ภายนอก',rooms:['dispensing']};}});
 
-  R.push({cl:'ข้อ 60, 34 · บุคลากร', pr:'Smooth Flow', th:'บุคลากรเข้าสู่พื้นที่ผลิตผ่าน PAL / ห้องเปลี่ยนชุด (ตรง หรือผ่านทางเดิน)',
+  R.push({cl:'PIC/S 3.31, 3.5 · บุคลากร', pr:'Smooth Flow', th:'บุคลากรเข้าสู่พื้นที่ผลิตผ่าน PAL / ห้องเปลี่ยนชุด (ตรง หรือผ่านทางเดิน)',
     run:()=>{ if(placedProd().length===0) return {s:'na'};
       const direct = prodAdjAny(GOWNINGS);                                   // ห้องผลิตติด PAL/gowning โดยตรง
       const viaCorridor = corridorLinks(GOWNINGS, placedProd());            // PAL–ทางเดิน(เชื่อมต่อกัน)–สายผลิต
-      return (direct||viaCorridor)?{s:'pass'}:{s:'fail',d:'ต้องมีทางเข้าบุคลากรสู่สายการผลิตผ่าน PAL/ห้องเปลี่ยนชุด (จะผ่านทางเดินที่เชื่อมกับ PAL ก็ได้)',rooms:placedProd()};}});
+      return (direct||viaCorridor)?{s:'pass'}:{s:'fail',d:'ต้องมีทางเข้าบุคลากรสู่สายการผลิตผ่าน PAL/ห้องเปลี่ยนชุด (จะผ่านทางเดินที่เชื่อมกับ PAL ก็ได้)',rooms:[...new Set(placedProd().flatMap(id=>rectsOf(id).map(r=>r.id)))]};}});
 
-  R.push({cl:'ข้อ 41, 34 · "NO OUTSIDE IN"', pr:'Safety', th:'พื้นที่ผลิตไม่ติดพื้นที่ทั่วไป/ภายนอกโดยตรง (กันทั้งขาเข้า–ขาออก)',
+  // PIC/S 3.7 (เรียงพื้นที่ตามระดับความสะอาด) + 5.21 (x) (แอร์ล็อก) · ข้อห้ามเปิดตรงสู่ภายนอกมาจากคำอธิบายของ อย.
+  R.push({cl:'PIC/S 3.7, 5.21 (x) · คำอธิบาย อย. · "NO OUTSIDE IN"', pr:'Safety', th:'พื้นที่ผลิตไม่ติดพื้นที่ทั่วไป/ภายนอกโดยตรง (กันทั้งขาเข้า–ขาออก)',
     run:()=> placedProd().length===0?{s:'na'}:
-       (()=>{ const bad=placedProd().filter(pid=>adjAny(pid,BLACK));
+       (()=>{ const bad=[...new Set(placedProd().flatMap(pid=>adjReal(pid,BLACK)))];
          return bad.length?{s:'fail',d:'ห้องผลิตชนพื้นที่ black (รับของ/บรรจุนอก/ห้องน้ำ ฯลฯ) — ต้องมีแอร์ล็อกคั่น ทั้งทางคน วัตถุดิบ และของเสีย',rooms:bad}:{s:'pass'}; })()});
 
-  R.push({cl:'ข้อ 55 / PIC/S 3.26', pr:'Safety', th:'ห้องจุลชีววิทยา (Micro) แยกจากพื้นที่ผลิต',
+  R.push({cl:'PIC/S 3.26', pr:'Safety', th:'ห้องจุลชีววิทยา (Micro) แยกจากพื้นที่ผลิต',
     run:()=> !has('qc_micro')?{s:'na'}:
-       (()=>{ const bad=placedProd().filter(pid=>adjIds('qc_micro',pid));
+       (()=>{ const bad=[...new Set(placedProd().flatMap(pid=>adjReal(pid,['qc_micro'])))];
          return bad.length?{s:'fail',d:'ห้อง micro ห้ามติดพื้นที่ผลิต (เสี่ยงปนเปื้อนข้าม)',rooms:['qc_micro',...bad]}:{s:'pass'}; })()});
 
-  R.push({cl:'ข้อ 55 / PIC/S 3.26', pr:'Safety', th:'ห้องปฏิบัติการ QC แยกจากบริเวณผลิต',
+  R.push({cl:'PIC/S 3.26', pr:'Safety', th:'ห้องปฏิบัติการ QC แยกจากบริเวณผลิต',
     run:()=> !has('qc_chem')?{s:'na'}:
        (placedProd().some(pid=>adjIds('qc_chem',pid))?{s:'warn',d:'ควรแยก QC ออกจากสายผลิต',rooms:['qc_chem']}:{s:'pass'})});
 
-  R.push({cl:'ข้อ 59, 60 / PIC/S 3.30–3.31', pr:'Safety', th:'ห้องน้ำ/โรงอาหาร ไม่เปิดตรงสู่พื้นที่ผลิตหรือจัดเก็บ',
-    // ข้อ 60 / PIC/S 3.31 ระบุทั้ง "พื้นที่ผลิตหรือจัดเก็บ" — รวมคลังทุกชนิด (คลังไวไฟ/ออกฤทธิ์สูงมีกฎของตัวเองแล้ว จึงไม่นับซ้ำ)
+  R.push({cl:'PIC/S 3.30–3.31', pr:'Safety', th:'ห้องน้ำ/โรงอาหาร ไม่เปิดตรงสู่พื้นที่ผลิตหรือจัดเก็บ',
+    // PIC/S 3.31 ระบุทั้ง "พื้นที่ผลิตหรือจัดเก็บ" — รวมคลังทุกชนิด (คลังไวไฟ/ออกฤทธิ์สูงมีกฎของตัวเองแล้ว จึงไม่นับซ้ำ)
     run:()=>{ const rel=[...placedProd(),'ipc','primary_pack','dispensing','sampling','released','quarantine','rejected','returned','fg_store','pkg_store','cold_store','retained','eq_store'].filter(has);
        const badset=new Set();
-       WELFARE_KEEPAWAY.filter(has).forEach(w=>{ rel.forEach(r=>{ if(adjIds(w,r)){ badset.add(w); badset.add(r); } }); });
+       WELFARE_KEEPAWAY.filter(has).forEach(w=>{ rel.forEach(r=>{ if(adjIds(w,r)){ badset.add(w); adjReal(r,[w]).forEach(x=>badset.add(x)); } }); });
        return WELFARE_KEEPAWAY.some(has)?(badset.size?{s:'fail',d:'ห้องน้ำ/โรงอาหารติดพื้นที่ผลิต/จัดเก็บ',rooms:[...badset]}:{s:'pass'}):{s:'na'}; }});
 
-  R.push({cl:'ข้อ 36 / PIC/S 3.7 · Minimum Movement', pr:'Minimum Movement · Smooth Flow', th:'สายการผลิตเรียงต่อเนื่องทิศเดียว (unidirectional)',
-    run:()=>{ const seq=prodIds().filter(has); if(seq.length<2) return {s:'na'};
-       const bad=[]; for(let i=0;i<seq.length-1;i++){ if(!adjIds(seq[i],seq[i+1])){ bad.push(seq[i],seq[i+1]); } }
+  R.push({cl:'PIC/S 3.7 · Minimum Movement', pr:'Minimum Movement · Smooth Flow', th:'สายการผลิตเรียงต่อเนื่องทิศเดียว (unidirectional)',
+    run:()=>{ const grp=stepIds;   // บรรจุใน isolator นับเป็นขั้นบรรจุปลอดเชื้อ · ห้องบรรจุหลายห้อง (สายคู่ขนาน) ขอให้ห้องใดห้องหนึ่งอยู่ในลำดับ
+       const seq=prodIds().filter(hasStep); if(seq.length<2) return {s:'na'};
+       const adjG=(p,q)=>grp(p).some(x=>grp(q).some(y=>adjIds(x,y)));
+       const bad=[]; for(let i=0;i<seq.length-1;i++){ if(!adjG(seq[i],seq[i+1])){ bad.push(seq[i],seq[i+1]); } }
        return bad.length?{s:'warn',d:'ห้องผลิตควรเรียงติดกันตามลำดับ ไม่ให้งานย้อนทาง',rooms:[...new Set(bad)]}:{s:'pass'};}});
 
   if(!f.sterile){
-    R.push({cl:'ข้อ 41 · Material flow', pr:'Smooth Flow', th:'มี Material Airlock / Pass box คั่นระหว่างคลัง↔ผลิต',
+    R.push({cl:'PIC/S 5.21 (x) · Material flow', pr:'Smooth Flow', th:'มี Material Airlock / Pass box คั่นระหว่างคลัง↔ผลิต',
       run:()=> placedProd().length===0?{s:'na'}:
          (hasMaterialAirlock()?{s:'pass'}:{s:'warn',d:'ควรมี MAL/พาสบ็อกซ์ ส่งวัตถุดิบเข้าโดยไม่ปนทางคน'})});
   }
 
   // แยกแอร์ล็อกคน–วัตถุดิบ (คนผ่าน PAL/ห้องเปลี่ยนชุด · ของผ่าน MAL/พาสบ็อกซ์ — ไม่ใช้ทางเดียวกัน)
-  // Annex 1 ใช้กับยาปราศจากเชื้อ — สายอื่นอ้างหลักการกันปนเปื้อนข้ามด้วยแอร์ล็อก (ข้อ 120 (2) / PIC/S 5.21 x)
-  R.push({cl:f.sterile?'Annex 1 §4.12 · แยกแอร์ล็อกคน–วัตถุดิบ':'ข้อ 120 / PIC/S 5.21 · แยกแอร์ล็อกคน–วัตถุดิบ', pr:'Smooth Flow', th:'แยกแอร์ล็อกทางเข้าคน (PAL/ห้องเปลี่ยนชุด) ออกจากทางเข้าวัตถุดิบ (MAL/พาสบ็อกซ์) ไม่ให้คนกับของเข้าทางเดียวกัน',
+  // Annex 1 ใช้กับยาปราศจากเชื้อ — สายอื่นอ้างหลักการกันปนเปื้อนข้ามด้วยแอร์ล็อก (PIC/S 5.21 (x))
+  R.push({cl:f.sterile?'Annex 1 §1 · (2022) §4.12 · แยกแอร์ล็อกคน–วัตถุดิบ':'PIC/S 5.21 · แยกแอร์ล็อกคน–วัตถุดิบ', pr:'Smooth Flow', th:'แยกแอร์ล็อกทางเข้าคน (PAL/ห้องเปลี่ยนชุด) ออกจากทางเข้าวัตถุดิบ (MAL/พาสบ็อกซ์) ไม่ให้คนกับของเข้าทางเดียวกัน',
     run:()=>{ if(placedProd().length===0) return {s:'na'};
       const hasPAL=GOWNINGS.some(has), hasMAL=hasMaterialAirlock();
       if(hasPAL&&hasMAL) return {s:'pass'};
@@ -1207,25 +1268,25 @@ function buildRules(){
        (placedProd().some(pid=>adjIds('waste',pid))?{s:'warn',d:'พื้นที่ของเสียไม่ควรติดห้องผลิตโดยตรง',rooms:['waste']}:{s:'pass'})});
 
   // (3) วัสดุบรรจุ/ฉลากที่พิมพ์แล้ว ต้องเก็บแยกและควบคุมการเบิกจ่าย กันหยิบผิด/ปนรุ่น
-  R.push({cl:'ข้อ 54 / PIC/S 3.25 · วัสดุบรรจุ/ฉลาก', pr:'Safety', th:'มีคลังเก็บวัสดุบรรจุ/ฉลากที่พิมพ์แล้วแยกและควบคุม (กันฉลาก/วัสดุบรรจุปนรุ่น mix-up)',
+  R.push({cl:'PIC/S 3.25 · วัสดุบรรจุ/ฉลาก', pr:'Safety', th:'มีคลังเก็บวัสดุบรรจุ/ฉลากที่พิมพ์แล้วแยกและควบคุม (กันฉลาก/วัสดุบรรจุปนรุ่น mix-up)',
     run:()=> (!has('secondary_pack')&&!has('primary_pack'))?{s:'na'}:
        (has('pkg_store')?{s:'pass'}:{s:'warn',d:'ควรมีคลังวัสดุบรรจุ/ฉลากแยกและควบคุมการเบิกจ่าย เพื่อกันฉลาก/วัสดุบรรจุปนรุ่น (mix-up)'})});
 
   // (5) พื้นที่ของคืน/เรียกคืน ต้องแยกกันปนกับของที่ปล่อยผ่าน/สายผลิต
-  R.push({cl:'ข้อ 52 / PIC/S 3.23 · ของคืน/เรียกคืน', pr:'Safety', th:'พื้นที่ของคืน/เรียกคืน แยกและกันจากคลังปล่อยผ่าน/ยาสำเร็จ/สายผลิต',
+  R.push({cl:'PIC/S 3.23 · ของคืน/เรียกคืน', pr:'Safety', th:'พื้นที่ของคืน/เรียกคืน แยกและกันจากคลังปล่อยผ่าน/ยาสำเร็จ/สายผลิต',
     run:()=>{ if(!has('returned')) return {s:'na'};
-      const bad=[]; ['released','fg_store',...placedProd()].forEach(r=>{ if(has(r)&&adjIds('returned',r)) bad.push('returned',r); });
+      const bad=[]; ['released','fg_store',...placedProd()].forEach(r=>{ if(has(r)&&adjIds('returned',r)) bad.push('returned',...adjReal(r,['returned'])); });
       return bad.length?{s:'warn',d:'พื้นที่ของคืน/เรียกคืนติดคลังปล่อยผ่าน/ยาสำเร็จ/สายผลิตโดยตรง — ควรกันบริเวณ/แยกให้ชัด กันหยิบปน',rooms:[...new Set(bad)]}:{s:'pass'};}});
 
   // (6) สุ่มตัวอย่างวัตถุดิบต้องทำในพื้นที่ควบคุม ไม่เปิดตรงสู่คลังทั่วไป/ภายนอก
-  R.push({cl:'ข้อ 51 / PIC/S 3.22 · สุ่มตัวอย่าง', pr:'Safety', th:'ห้องสุ่มตัวอย่างวัตถุดิบอยู่ในพื้นที่ควบคุม ไม่เปิดตรงสู่คลังรับของ/ทั่วไป',
+  R.push({cl:'PIC/S 3.22 · สุ่มตัวอย่าง', pr:'Safety', th:'ห้องสุ่มตัวอย่างวัตถุดิบอยู่ในพื้นที่ควบคุม ไม่เปิดตรงสู่คลังรับของ/ทั่วไป',
     run:()=>{ if(!has('sampling')) return {s:'na'};
       const bad=[]; ['receiving','secondary_pack','waste'].filter(has).forEach(r=>{ if(adjIds('sampling',r)) bad.push('sampling',r); });
       return bad.length?{s:'warn',d:'ห้องสุ่มตัวอย่างไม่ควรเปิดตรงสู่พื้นที่รับของ/ทั่วไป — ควรอยู่ในพื้นที่ควบคุมหรือมีแอร์ล็อกคั่น',rooms:[...new Set(bad)]}:{s:'pass'};}});
 
   // (8) ทางเดินที่ติดห้องสะอาด ควรกำหนดความดันสัมพัทธ์ให้ชัด (clean corridor / sink) ตาม cascade
-  R.push({cl:'ข้อ 360 / Annex 1 · ความดันทางเดิน', pr:'Safety', th:'ทางเดินที่ติดห้องสะอาด ควรกำหนดความดัน (ΔP) ให้ชัด เป็นทางเดินความดันบวก/ลบ ตาม cascade',
-    run:()=>{ const graded=state.placed.filter(p=>ROOMS[p.id]&&ROOMS[p.id].grade); if(!graded.length) return {s:'na'};
+  R.push({cl:'Annex 1 §53 · ความดันทางเดิน', pr:'Safety', th:'ทางเดินที่ติดห้องสะอาด ควรกำหนดความดัน (ΔP) ให้ชัด เป็นทางเดินความดันบวก/ลบ ตาม cascade',
+    run:()=>{ const graded=state.placed.filter(p=>p.id!=='corridor'&&((ROOMS[p.id]&&ROOMS[p.id].grade)||(p.env&&gradeRank[p.env.cls]))); if(!graded.length) return {s:'na'};   // เกรดคงที่ หรือเกรดที่นิสิตตั้งเอง (ไม่นับค่าเริ่มต้น D)
       const cors=state.placed.filter(p=>p.id==='corridor' && graded.some(g=>touching(p,g))); if(!cors.length) return {s:'na'};
       const undef=cors.filter(p=>{ const raw=p.env?p.env.dP:undefined; return raw===''||raw==null; });   // เตือนเฉพาะที่ยังไม่ได้ระบุค่า (ตั้ง 0 Pa เป็นทางเดินอ้างอิงก็ผ่าน)
       return undef.length?{s:'warn',d:'ทางเดินที่ติดห้องสะอาดควรระบุความดัน (ΔP) ใน “ข้อมูลห้อง” ให้ชัด — เป็นทางเดินความดันบวก (clean corridor), ลบ (sink) หรือ 0 Pa (อ้างอิง) ก็ได้ แต่ต้องกำหนดตาม cascade',rooms:['corridor']}:{s:'pass'};}});
@@ -1238,115 +1299,147 @@ function buildRules(){
       return miss.length?{s:'warn',d:'ยังขาด: '+miss.map(id=>ROOMS[id].th).join(' · ')+' (ผังที่ยื่น อย. ต้องแสดง)'}:{s:'pass'};}});
 
   // ห้องล้าง (เปียก) ไม่ควรชนห้องสะอาดเกรดสูง — ประเมินแยกจากกฎความครบถ้วนด้านบน
-  R.push({cl:'PIC/S 3.37 · ห้องล้างไม่ชนห้องสะอาด', pr:'Safety', th:'ห้องล้างเครื่องมือ (เปียก) ไม่เปิดตรงสู่ห้องสะอาดเกรด A/B — งานล้างต้องไม่เป็นแหล่งปนเปื้อน',
+  // ห้ามอ่าง/ท่อระบายใน A/B (Annex 1 §50 · (2022) §4.9) · ล้างอุปกรณ์ = เกรด D ((2022) Table 4) · แยกพื้นที่ล้าง/ตาก/เก็บ (PIC/S 5.21 (xiii))
+  R.push({cl:'Annex 1 §50 · (2022) §4.9, Table 4 · ห้องล้างไม่ชนห้องสะอาด', pr:'Safety', th:'ห้องล้างเครื่องมือ (เปียก) ไม่เปิดตรงสู่ห้องสะอาดเกรด A/B — งานล้างต้องไม่เป็นแหล่งปนเปื้อน',
     run:()=>{ if(!has('eq_wash')) return {s:'na'};
       const bad=[...new Set(state.placed.filter(p=>{ const c=computeEnv(p).cls; return (c==='A'||c==='B') && rectsOf('eq_wash').some(w=>touching(w,p)); }).map(p=>p.id))];
       return bad.length?{s:'warn',d:'ห้องล้างเครื่องมือ (เปียก) ติดห้องสะอาดเกรด A/B โดยตรง — ควรมีแอร์ล็อก/ทางเดินคั่น',rooms:['eq_wash',...bad]}:{s:'pass'};}});
 
   // บรรจุปฐมภูมิ (สะอาด) ไม่เปิดตรงสู่พื้นที่ทั่วไป (รวมบรรจุทุติยภูมิ)
-  R.push({cl:'ข้อ 44 / PIC/S 3.15 · แยกพื้นที่บรรจุ', pr:'Safety', th:'บรรจุปฐมภูมิไม่เปิดตรงสู่บรรจุทุติยภูมิ/พื้นที่ทั่วไป — กันปนเปื้อนและปนรุ่น (mix-up)',
+  R.push({cl:'PIC/S 3.15 · แยกพื้นที่บรรจุ', pr:'Safety', th:'บรรจุปฐมภูมิไม่เปิดตรงสู่บรรจุทุติยภูมิ/พื้นที่ทั่วไป — กันปนเปื้อนและปนรุ่น (mix-up)',
     run:()=>{ if(!has('primary_pack')) return {s:'na'};
       const bad=BLACK.filter(b=>has(b)&&adjIds('primary_pack',b));
       return bad.length?{s:'warn',d:'บรรจุปฐมภูมิติดพื้นที่ทั่วไป (บรรจุทุติยภูมิ/รับของ/สำนักงาน ฯลฯ) โดยตรง — ควรมีแอร์ล็อก/ทางเดินคั่น',rooms:['primary_pack',...bad]}:{s:'pass'};}});
 
   // ภาชนะขาเข้าต้องผ่านจุดทำความสะอาด/แอร์ล็อกก่อนเข้าคลัง (ต้องคั่นจริง ไม่ใช่แค่มีห้อง)
-  R.push({cl:'ข้อ 49 / PIC/S 3.20 · รับของ/ทำความสะอาดภาชนะ', pr:'Smooth Flow', th:'จุดรับของไม่เปิดตรงสู่คลังวัตถุดิบ — ต้องมีจุดทำความสะอาดภาชนะ (De-dust) หรือ MAL คั่นจริง',
+  R.push({cl:'PIC/S 3.20 · รับของ/ทำความสะอาดภาชนะ', pr:'Smooth Flow', th:'จุดรับของไม่เปิดตรงสู่คลังวัตถุดิบ — ต้องมีจุดทำความสะอาดภาชนะ (De-dust) หรือ MAL คั่นจริง',
     run:()=>{ if(!has('receiving')) return {s:'na'};
       const direct=['quarantine','released'].filter(s=>has(s)&&adjIds('receiving',s));
       if(!direct.length) return {s:'pass'};
       const sep=['dedust','mal','passbox'].some(a=>has(a)&&adjIds('receiving',a)&&direct.some(s=>adjIds(a,s)));   // ต้องอยู่ "ระหว่าง" จุดรับของกับคลังจริง (ติดทั้งสองฝั่ง)
       return sep?{s:'pass'}:{s:'warn',d:'จุดรับของติดคลังวัตถุดิบโดยตรง — ต้องมีจุดทำความสะอาดภาชนะ (De-dust) หรือ MAL คั่นระหว่างทาง',rooms:['receiving',...direct]};}});
 
-  // คลังสารไวไฟ — อันตรายอัคคีภัย จึงเข้มกว่า (fail)
-  R.push({cl:'ข้อ 53 · คลังสารไวไฟ (ความปลอดภัย/อัคคีภัย)', pr:'Safety', th:'คลังสารไวไฟ/ระเบิดได้ ต้องแยกจากพื้นที่ผลิตและพื้นที่ที่มีคนอยู่ (ควรแยกอาคาร/ทางออกเฉพาะ)',
+  // คลังสารไวไฟ — อันตรายอัคคีภัย จึงเข้มกว่า (fail) · ตัวบท PIC/S ไม่ได้เขียนถึงสารไวไฟ (3.24 = วัตถุออกฤทธิ์สูงในพื้นที่ปลอดภัย)
+  // ข้อกำหนดมาจากคำอธิบายของ อย. ใต้ข้อที่ตรงกับ PIC/S 3.24 (คำอธิบาย (2): สารไวไฟ/ระเบิดง่ายต้องมีที่เก็บเฉพาะ แข็งแรง ปลอดภัย แยกจากอาคารอื่น) + กฎหมายความปลอดภัย
+  R.push({cl:'PIC/S 3.24 · คำอธิบาย อย. · คลังสารไวไฟ (ความปลอดภัย/อัคคีภัย)', pr:'Safety', th:'คลังสารไวไฟ/ระเบิดได้ ต้องแยกจากพื้นที่ผลิตและพื้นที่ที่มีคนอยู่ (ควรแยกอาคาร/ทางออกเฉพาะ)',
     run:()=>{ if(!has('flam_store')) return {s:'na'};
-      const bad=[...new Set([...placedProd(),...BLACK].filter(o=>has(o)&&adjIds('flam_store',o)))];
+      const bad=[...new Set([...placedProd().flatMap(pid=>adjReal(pid,['flam_store'])), ...BLACK.filter(o=>has(o)&&adjIds('flam_store',o))])];   // ห้องจริงบนผัง (RABS ไม่ใช่ fill_asept)
       return bad.length?{s:'fail',d:'คลังสารไวไฟติดพื้นที่ผลิต/พื้นที่ที่มีคนอยู่โดยตรง — ต้องแยก (ควรแยกอาคารและมีทางออกเฉพาะ)',rooms:['flam_store',...bad]}:{s:'pass'};}});
 
   // คลังวัตถุออกฤทธิ์สูง/ควบคุม — เน้น "ปลอดภัยและล็อกได้" (warn ตามระดับพี่น้องกฎคลัง)
-  R.push({cl:'ข้อ 53 / PIC/S 3.24 · คลังวัตถุออกฤทธิ์สูง', pr:'Safety', th:'วัตถุออกฤทธิ์สูง/ควบคุม เก็บในพื้นที่ปลอดภัย ล็อก/จำกัดการเข้าถึง และไม่เปิดตรงสู่พื้นที่ทั่วไป',
+  R.push({cl:'PIC/S 3.24 · คลังวัตถุออกฤทธิ์สูง', pr:'Safety', th:'วัตถุออกฤทธิ์สูง/ควบคุม เก็บในพื้นที่ปลอดภัย ล็อก/จำกัดการเข้าถึง และไม่เปิดตรงสู่พื้นที่ทั่วไป',
     run:()=>{ if(!has('potent_store')) return {s:'na'};
       const bad=BLACK.filter(o=>has(o)&&adjIds('potent_store',o));
       return bad.length?{s:'warn',d:'คลังวัตถุออกฤทธิ์สูงติดพื้นที่ทั่วไปโดยตรง — ควรอยู่ในพื้นที่จำกัดการเข้าถึง (ติดสายผลิตที่ใช้สารนั้นถือว่าปกติ)',rooms:['potent_store',...bad]}:{s:'pass'};}});
 
   // ห้ามอ่างล้าง/ท่อระบายน้ำในห้องเกรด A/B
-  R.push({cl:'ข้อ 357 / Annex 1 · ห้าม drain ในเกรด A/B', pr:'Safety', th:'ห้องเกรด A/B ต้องไม่มีอ่างล้างหรือท่อระบายน้ำ',
+  R.push({cl:'Annex 1 §50 · (2022) §4.9 · ห้าม drain ในเกรด A/B', pr:'Safety', th:'ห้องเกรด A/B ต้องไม่มีอ่างล้างหรือท่อระบายน้ำ',
     run:()=>{ const ab=state.placed.filter(p=>{ const c=computeEnv(p).cls; return c==='A'||c==='B'; });
       if(!ab.length) return {s:'na'};
       const bad=[...new Set(ab.filter(p=>computeEnv(p).drain).map(p=>p.id))];
       return bad.length?{s:'fail',d:'ห้องเกรด A/B มีอ่างล้าง/ท่อระบายน้ำ — ห้ามเด็ดขาด (ปลดเครื่องหมายใน “ข้อมูลห้อง”)',rooms:bad}:{s:'pass'};}});
 
   // ซ่อมบำรุงแยกจากพื้นที่จัดเก็บ (ส่วนติดพื้นที่ผลิต กฎ NO OUTSIDE IN จับไปแล้ว)
-  R.push({cl:'ข้อ 61, 34 / PIC/S 3.32, 3.5 · ซ่อมบำรุง', pr:'Safety', th:'ห้องซ่อมบำรุง/เวิร์กช็อป ไม่เปิดตรงสู่พื้นที่จัดเก็บ — เข้าถึงผ่านทางเดินทั่วไป',
+  R.push({cl:'PIC/S 3.32, 3.5 · ซ่อมบำรุง', pr:'Safety', th:'ห้องซ่อมบำรุง/เวิร์กช็อป ไม่เปิดตรงสู่พื้นที่จัดเก็บ — เข้าถึงผ่านทางเดินทั่วไป',
     run:()=>{ if(!has('workshop')) return {s:'na'};
       const stores=['released','quarantine','fg_store','rejected','pkg_store','returned','cold_store','dispensing','sampling'];
       const bad=[...new Set(stores.filter(o=>has(o)&&adjIds('workshop',o)))];
       return bad.length?{s:'warn',d:'ห้องซ่อมบำรุงไม่ควรติดพื้นที่จัดเก็บโดยตรง — ควรเข้าถึงผ่านทางเดินทั่วไป',rooms:['workshop',...bad]}:{s:'pass'};}});
 
   // ผัง QC ต้องมีจุดรับตัวอย่าง + ห้องเปลี่ยนชุดเข้า micro
-  R.push({cl:'ข้อ 56 / F-D3-81 ข้อ 16 · ผัง QC', pr:'Overall Integration', th:'ผัง QC ต้องมีจุดรับ/เก็บตัวอย่าง และห้องเปลี่ยนชุดเข้าห้องจุลชีววิทยา',
+  R.push({cl:'PIC/S 3.27 / F-D3-81 ข้อ 16 · ผัง QC', pr:'Overall Integration', th:'ผัง QC ต้องมีจุดรับ/เก็บตัวอย่าง และห้องเปลี่ยนชุดเข้าห้องจุลชีววิทยา',
     run:()=>{ if(!has('qc_chem')&&!has('qc_micro')) return {s:'na'};
       const miss=[]; if(!has('qc_receipt')) miss.push('จุดรับ/เก็บตัวอย่าง'); if(has('qc_micro')&&!has('qc_gown')) miss.push('ห้องเปลี่ยนชุด QC');
       return miss.length?{s:'warn',d:'ผัง QC ที่ยื่น อย. ต้องแสดง: '+miss.join(' · ')}:{s:'pass'};}});
 
   // แล็บ QC แยกกันเอง — "แยก" = มีทางเข้าของตัวเอง ไม่ใช่ห้ามผนังติดกัน (ผนังติดกันเป็นผังปกติ)
-  R.push({cl:'ข้อ 55 / PIC/S 3.26 · แล็บ QC แยกกันเอง', pr:'Safety', th:'ห้องจุลชีววิทยาต้องมีทางเข้าของตัวเอง ไม่ต้องเดินผ่านแล็บเคมี',
+  R.push({cl:'PIC/S 3.26 · แล็บ QC แยกกันเอง', pr:'Safety', th:'ห้องจุลชีววิทยาต้องมีทางเข้าของตัวเอง ไม่ต้องเดินผ่านแล็บเคมี',
     run:()=>{ if(!has('qc_micro')||!has('qc_chem')) return {s:'na'};
       if(!adjIds('qc_micro','qc_chem')) return {s:'pass'};
       const indep = adjAny('qc_micro',['corridor','qc_gown']) && adjAny('qc_chem',['corridor']);
       return indep?{s:'pass'}:{s:'warn',d:'ห้องจุลชีววิทยาติดแล็บเคมีและไม่มีทางเข้าของตัวเอง — ต้องเข้าถึงแยกกัน (ผ่านทางเดิน/ห้องเปลี่ยนชุด QC)',rooms:['qc_micro','qc_chem']};}});
 
   // ห้องเครื่องมือ QC — ควรมีทางเข้าจากทางเดิน ไม่ใช่เปิดตรงเข้าแล็บเปียกอย่างเดียว
-  R.push({cl:'ข้อ 57 / PIC/S 3.28 · ห้องเครื่องมือ QC', pr:'Safety', th:'ห้องเครื่องมือ (ไวต่อการสั่นสะเทือน/ความชื้น) ควรมีทางเข้าจากทางเดิน ไม่เปิดตรงเข้าแล็บเปียกอย่างเดียว',
+  R.push({cl:'PIC/S 3.28 · ห้องเครื่องมือ QC', pr:'Safety', th:'ห้องเครื่องมือ (ไวต่อการสั่นสะเทือน/ความชื้น) ควรมีทางเข้าจากทางเดิน ไม่เปิดตรงเข้าแล็บเปียกอย่างเดียว',
     run:()=>{ if(!has('qc_instr')) return {s:'na'};
       const touchLab=['qc_chem','qc_micro'].filter(o=>has(o)&&adjIds('qc_instr',o));
       if(!touchLab.length) return {s:'pass'};
       return adjAny('qc_instr',['corridor'])?{s:'pass'}:{s:'warn',d:'ห้องเครื่องมือติดแล็บเปียก/จุลชีววิทยาและไม่มีทางเข้าจากทางเดิน — ควรเข้าถึงแยก (สั่นสะเทือน/ความชื้น/ไอตัวทำละลาย)',rooms:['qc_instr',...touchLab]};}});
 
-  // ห้อง IPC เฉพาะ (การตรวจระหว่างผลิตไม่ทำในสายเปิด)
-  R.push({cl:'ข้อ 46 · ห้องควบคุมระหว่างผลิต (IPC)', pr:'Overall Integration', th:'มีห้อง IPC เฉพาะ — การตรวจระหว่างผลิตไม่ทำในสายผลิตแบบเปิด',
+  // ห้อง IPC เฉพาะ: PIC/S 3.17 ให้ทำ IPC ในพื้นที่ผลิตได้ถ้าไม่เพิ่มความเสี่ยง · คำอธิบายของ อย. ให้มีห้องเฉพาะเมื่อเกิดฝุ่น/เสี่ยงปนเปื้อน
+  R.push({cl:'PIC/S 3.17 · คำอธิบาย อย. · ห้องควบคุมระหว่างผลิต (IPC)', pr:'Overall Integration', th:'มีห้อง IPC เฉพาะ เมื่อการตรวจระหว่างผลิตก่อฝุ่นหรือเสี่ยงปนเปื้อน (PIC/S 3.17 ทำในพื้นที่ผลิตได้ถ้าไม่เพิ่มความเสี่ยง)',
     run:()=> placedProd().length===0?{s:'na'}:
       (has('ipc')?{s:'pass'}:{s:'warn',d:'ควรมีห้องควบคุมระหว่างผลิต (IPC) แยก โดยเฉพาะเมื่อการตรวจก่อให้เกิดฝุ่น'})});
 
   // คลังเย็น/ควบคุมอุณหภูมิ ต้องระบุช่วงอุณหภูมิ
-  R.push({cl:'ข้อ 48 / F-D3-81 ข้อ 14 · โซนควบคุมอุณหภูมิ', pr:'Overall Integration', th:'คลังเย็น/ควบคุมอุณหภูมิ ต้องระบุช่วงอุณหภูมิใน “ข้อมูลห้อง”',
+  R.push({cl:'PIC/S 3.19 / F-D3-81 ข้อ 14 · โซนควบคุมอุณหภูมิ', pr:'Overall Integration', th:'คลังเย็น/ควบคุมอุณหภูมิ ต้องระบุช่วงอุณหภูมิใน “ข้อมูลห้อง”',
     run:()=>{ if(!has('cold_store')) return {s:'na'};
-      // ข้อ 48: สภาวะการเก็บกำหนดตามสิ่งที่เก็บ — ค่าใดก็ได้ที่เป็นตัวเลข (คลังเย็น 2–8 °C · คลังควบคุมอุณหภูมิห้อง เช่น ≤25 °C)
+      // PIC/S 3.19: สภาวะการเก็บกำหนดตามสิ่งที่เก็บ — ค่าใดก็ได้ที่เป็นตัวเลข (คลังเย็น 2–8 °C · คลังควบคุมอุณหภูมิห้อง เช่น ≤25 °C)
       const bad=state.placed.filter(p=>p.id==='cold_store').some(p=>{ const raw=p.env?p.env.T:undefined; return raw===''||raw==null||!Number.isFinite(+raw); });
       return bad?{s:'warn',d:'ระบุอุณหภูมิเป้าหมายเป็นตัวเลขใน “ข้อมูลห้อง” — คลังเย็นทั่วไป 2–8 °C · คลังควบคุมอุณหภูมิห้องระบุตามที่ใช้ เช่น 25 °C',rooms:['cold_store']}:{s:'pass'};}});
 
   // ---- Sterile ----
   if(f.sterile){
-    R.push({cl:'ข้อ 358, 350 / Annex 1', pr:'Safety', th:'มีห้องเปลี่ยนชุดแบบขั้น (gowning cascade)',
+    // §51: ขั้นสุดท้ายของห้องเปลี่ยนชุด (at rest) ต้องเกรดเท่ากับบริเวณที่จะเข้าไป — ข้อบกพร่องสำคัญตามฉบับเดิม (ฉบับ 2022 คือ (2022) §4.12)
+    R.push({cl:'Annex 1 §51, §43 · (2022) §4.12 · gowning cascade', pr:'Safety', th:'มีห้องเปลี่ยนชุดแบบขั้น (gowning cascade) และขั้นสุดท้ายมีเกรดเท่ากับห้องที่เข้าไป',
       run:()=>{ const need = f.aseptic?['gowning_d','gowning_c','gowning_b']:['gowning_d','gowning_c'];
         const miss=need.filter(id=>!has(id));
-        return miss.length?{s:'fail',d:'เข้าห้องสะอาดต้องผ่านห้องเปลี่ยนชุดเป็นขั้น: '+need.map(id=>ROOMS[id].th).join(' → ')}:{s:'pass'};}});
+        if(miss.length) return {s:'fail',d:'เข้าห้องสะอาดต้องผ่านห้องเปลี่ยนชุดเป็นขั้น: '+need.map(id=>ROOMS[id].th).join(' → ')};
+        const gaps=airlockStageGaps(GOWNINGS)||[];
+        return gaps.length?{s:'fail',d:'ห้องเปลี่ยนชุดขั้นสุดท้ายต้องมีเกรด (at rest) เท่ากับห้องที่เข้าไป: '+gaps.map(gapText).join(' · '),rooms:[...new Set(gaps.flatMap(g=>[g.a.id,g.dest.id]))],uids:gaps.flatMap(g=>[g.a.uid,g.dest.uid])}:{s:'pass'};}});
 
-    R.push({cl:'GMP ข้อ 308', pr:'Smooth Flow', th:'สายปลอดเชื้อ: วัตถุดิบ/วัสดุบรรจุเข้าผ่าน Material Airlock / Pass box',
+    R.push({cl:'Annex 1 §1 · material airlock', pr:'Smooth Flow', th:'สายปลอดเชื้อ: วัตถุดิบ/วัสดุบรรจุเข้าผ่าน Material Airlock / Pass box',
       run:()=> hasMaterialAirlock()?{s:'pass'}:
         {s:'fail',d:'ทางเข้าเครื่องมือ/วัตถุดิบสู่พื้นที่ปลอดเชื้อต้องผ่านแอร์ล็อก/พาสบ็อกซ์ (ไม่มี = ข้อบกพร่องสำคัญ)'}});
 
-    R.push({cl:'ข้อ 360 / Annex 1 (pressure cascade)', pr:'Safety', th:'ห้องสะอาดที่ติดกันต้องต่างเกรดไม่เกิน 1 ระดับ (ไม่มี C ชน A)',
-      run:()=>{ const g=state.placed.filter(p=>ROOMS[p.id]&&ROOMS[p.id].grade), bad=new Set();
+    // เกรดขั้นต่ำตามขั้นตอน (Annex 1 §28–34): เตรียมสารละลายก่อนฆ่าเชื้อขั้นสุดท้าย ≥ D (§28 · ความเสี่ยงสูงใช้ C) · บรรจุก่อนฆ่าเชื้อขั้นสุดท้าย ≥ C (§29)
+    //   · เตรียม/กรองสารละลายที่จะกรองปลอดเชื้อ ≥ C (§32) · บรรจุปลอดเชื้อ A in B (§33) · ทำแห้งเยือกแข็ง ≥ B (§34: A in B หรือถาดปิดผนึกในเกรด B)
+    // §53 กำหนด ΔP ระหว่างเกรด · การห้ามต่างเกิน 1 ระดับเป็นแนวออกแบบที่สอดคล้อง §51 (ขั้นสุดท้ายเท่ากับห้องที่เข้า)
+    R.push({cl:'Annex 1 §28–34, §51, §53 (pressure cascade)', pr:'Safety', th:'ห้องสะอาดใช้เกรดตามที่กำหนด และห้องที่ติดกันต่างเกรดไม่เกิน 1 ระดับ (ไม่มี C ชน A)',
+      run:()=>{ const g=state.placed.filter(p=>cascadeCls(p)), bad=new Set();   // เกรดที่มีผลจริง: ตั้งเอง > เกรดคงที่ > ค่าเริ่มต้น (A in B = B)
         for(let i=0;i<g.length;i++) for(let j=i+1;j<g.length;j++){
-          if(touching(g[i],g[j]) && Math.abs(gradeRank[bgGrade(g[i].id)]-gradeRank[bgGrade(g[j].id)])>=2){ bad.add(g[i].id); bad.add(g[j].id); } }   // ห้อง A in B นับเป็น B
-        return bad.size?{s:'fail',d:'ห้องต่างเกรดเกิน 1 ระดับติดกันโดยตรง ต้องมีห้องเกรดกลาง/แอร์ล็อกคั่นตาม pressure cascade',rooms:[...bad]}:{s:'pass'};}});
+          if(touching(g[i],g[j]) && !sealedPair(g[i],g[j]) && Math.abs(gradeRank[cascadeCls(g[i])]-gradeRank[cascadeCls(g[j])])>=2){ bad.add(g[i]); bad.add(g[j]); } }
+        // ห้องสะอาดที่มีเกรดคงที่ ตั้ง class เป็น CNC/— ไม่ได้ · ห้องตาม MIN ตั้งต่ำกว่าเกรดขั้นต่ำไม่ได้
+        // RABS/ไอโซเลเตอร์/BFS มีกฎเกรดพื้นหลังของตัวเอง · ห้องอื่นที่ตั้งเป็น A–D ตรวจด้วยการเทียบเกรดข้างบน/กฎ gowning cascade
+        const MIN=f.aseptic?{comp_ster:'C',filtration:'C',fill_asept:'B',lyo:'B'}:{comp_ster:'D',fill_term:'C'};
+        // ข้อความเกรดที่ต้องตั้ง: บรรจุปลอดเชื้อ = A in B · ห้องใน MIN = ≥ ขั้นต่ำ · ห้องเปลี่ยนชุด = เกรดของขั้นนั้น · ห้องสะอาดอื่น = เกรดใดก็ได้ใน A–D
+        const need=id=>id==='fill_asept'?'A in B':MIN[id]?'≥ '+MIN[id]:GOWNINGS.includes(id)?'เกรด '+ROOMS[id].grade:'เกรด A–D (ห้องสะอาดตั้ง CNC/— ไม่ได้)';
+        const low=state.placed.filter(p=>{ const r=ROOMS[p.id]||{}, c=p.env&&p.env.cls;
+          if(!r.grade || !c || ['rabs','isolator','bfs'].includes(p.id)) return false;
+          return !gradeRank[c] || (MIN[p.id] && gradeRank[c]<gradeRank[MIN[p.id]]); });
+        if(!bad.size && !low.length) return {s:'pass'};
+        const msg=[];
+        if(low.length) msg.push('ตั้ง Class ต่ำกว่าเกรดที่กำหนดของห้อง: '+low.map(p=>ROOMS[p.id].th+' ('+p.env.cls+' → ต้องเป็น '+need(p.id)+')').join(', '));
+        if(bad.size) msg.push('ห้องต่างเกรดเกิน 1 ระดับติดกันโดยตรง ต้องมีห้องเกรดกลาง/แอร์ล็อกคั่นตาม pressure cascade');
+        const rs=[...new Set([...bad,...low])];
+        return {s:'fail',d:msg.join(' · '),rooms:[...new Set(rs.map(p=>p.id))],uids:rs.map(p=>p.uid)};}});
 
-    R.push({cl:'ข้อ 360 / Annex 1 (cascade)', pr:'Safety', th:'บริเวณเกรดสูงไม่ชน Black/สกปรกโดยตรง',
+    R.push({cl:'Annex 1 §1, §53 (cascade)', pr:'Safety', th:'บริเวณเกรดสูงไม่ชน Black/สกปรกโดยตรง',
       run:()=>{ const core=[f.aseptic?'fill_asept':'fill_term','comp_ster','filtration','lyo','capping'].filter(has);
         if(!core.length) return {s:'na'};
-        // ห้องชั่ง "สกปรกกว่า" เฉพาะเมื่อเกรดที่ตั้งไว้ต่ำกว่าห้องสะอาดเกิน 1 ขั้น (ห้องชั่ง aseptic ที่ตั้งเกรด C ตาม §8.10 ติดห้องเกรด C ได้)
-        const dirtyDisp=c=>rectsOf('dispensing').some(dp=>rectsOf(c).some(r=>touching(r,dp)) && classRank(computeEnv(dp).cls) < gradeRank[bgGrade(c)]-1);
-        const bad=core.filter(c=>adjAny(c,BLACK)||adjAny(c,['receiving','fg_store'])||dirtyDisp(c));
+        // ห้องชั่ง "สกปรกกว่า" เฉพาะเมื่อเกรดที่ตั้งไว้ต่ำกว่าห้องสะอาดเกิน 1 ขั้น (ห้องชั่ง aseptic ที่ตั้งเกรด C ตาม (2022) §8.10 ติดห้องเกรด C ได้)
+        // ห้องชั่งยาปราศจากเชื้อที่ไม่ได้ตั้ง class มีค่าเริ่มต้น D (defaultGrade) จึงติดห้องเกรด C ได้
+        const dirtyDisp=r=>rectsOf('dispensing').some(dp=>touching(r,dp) && classRank(computeEnv(dp).cls) < gradeRank[bgGrade(r.id)]-1);
+        const bad=[...new Set(core.flatMap(c=>[...adjReal(c,[...BLACK,'receiving','fg_store']), ...rectsOf(c).filter(dirtyDisp).map(r=>r.id)]))];
         return bad.length?{s:'fail',d:'ห้องสะอาดชนพื้นที่ที่สกปรกกว่าโดยตรง — ต้องมีเกรด/แอร์ล็อกคั่นตาม pressure cascade',rooms:bad}:{s:'pass'};}});
 
-    if(f.aseptic) R.push({cl:'ข้อ 340, 358 / Annex 1 (A in B)', pr:'Safety', th:'จุดบรรจุปลอดเชื้อ (A) เข้าถึงผ่านห้องเปลี่ยนชุดเกรด B',
-      run:()=> !has('fill_asept')?{s:'na'}:
-        (adjAny('fill_asept',['gowning_b'])?{s:'pass'}
-          :{s:'fail',d:'Grade A ต้องอยู่ใน background B และเข้าถึงผ่าน gowning B โดยตรง',rooms:['fill_asept']})});
+    if(f.aseptic) R.push({cl:'Annex 1 §33, §51 (A in B)', pr:'Safety', th:'จุดบรรจุปลอดเชื้อ (A) เข้าถึงผ่านห้องเปลี่ยนชุดเกรด B',
+      run:()=>{ if(!has('fill_asept')) return {s:'na'};
+        // โซนเกรด B ที่เข้าผ่าน gowning B = gowning B + ห้องเกรด B ที่ต่อเนื่องกัน (A in B นับเป็น B) — ทุกห้องบรรจุ (รวม RABS) ต้องเปิดเข้าโซนนี้
+        const zone=rectsOf('gowning_b'), seen=new Set(zone.map(r=>r.uid));
+        for(let k=0;k<zone.length;k++) state.placed.forEach(o=>{ if(!seen.has(o.uid) && !isOverlay(o.id) && cascadeCls(o)==='B' && touching(zone[k],o)){ seen.add(o.uid); zone.push(o); } });
+        const badR=rectsOf('fill_asept').filter(r=>!zone.some(z=>z!==r && touching(r,z)));
+        // โซน B (ที่ไม่ใช่ห้องผลิต) ต้องไม่มีทางเข้าอื่น: ไม่ติดพื้นที่ทั่วไป (black) หรือแอร์ล็อกคนที่ไม่มีเกรด
+        const prodU=new Set(placedProd().flatMap(rectsOf).map(r=>r.uid));
+        const leak=zone.filter(z=>!prodU.has(z.uid) && state.placed.some(o=>o!==z && touching(z,o) && (BLACK.includes(o.id) || (GOWNINGS.includes(o.id) && !cascadeCls(o)))));
+        if(!badR.length && !leak.length) return {s:'pass'};
+        const msg=[]; if(badR.length) msg.push('Grade A ต้องอยู่ใน background B และเข้าถึงผ่าน gowning B (โดยตรง หรือผ่านห้องเกรด B ที่ต่อกัน)');
+        if(leak.length) msg.push('โซนเกรด B เปิดตรงสู่พื้นที่ทั่วไป/แอร์ล็อกที่ไม่มีเกรด ('+[...new Set(leak.map(z=>ROOMS[z.id].th))].join(', ')+') — ต้องเข้าผ่าน gowning B เท่านั้น');
+        const rs=[...badR,...leak];
+        return {s:'fail',d:msg.join(' · '),rooms:[...new Set(rs.map(r=>r.id))],uids:rs.map(r=>r.uid)};}});
 
     // แยกก่อน–หลังฆ่าเชื้อขั้นสุดท้าย: ผลิตภัณฑ์ต้องผ่านเครื่องฆ่าเชื้อ (double-door) ไม่ลัดข้ามไปคลังยาสำเร็จ
-    R.push({cl:'ข้อ 395, 309 / Annex 1 · ก่อน–หลังฆ่าเชื้อ', pr:'Safety', th:'แยกพื้นที่ก่อน/หลังการฆ่าเชื้อขั้นสุดท้าย — ผลิตภัณฑ์ผ่านเครื่องฆ่าเชื้อ (2 ประตู) กันของที่ผ่าน↔ยังไม่ผ่านปะปนกัน',
+    R.push({cl:'Annex 1 §88, §81 · ก่อน–หลังฆ่าเชื้อ', pr:'Safety', th:'แยกพื้นที่ก่อน/หลังการฆ่าเชื้อขั้นสุดท้าย — ผลิตภัณฑ์ผ่านเครื่องฆ่าเชื้อ (2 ประตู) กันของที่ผ่าน↔ยังไม่ผ่านปะปนกัน',
       run:()=>{ if(!has('autoclave')) return {s:'na'};
         const pre=['fill_term','capping','comp_ster','filtration'].filter(has); if(!pre.length) return {s:'na'};   // capping = ก่อนฆ่าเชื้อ (ปิดผนึกแล้วจึงเข้า autoclave)
         const bad=[]; pre.forEach(a=>{ if(adjIds(a,'fg_store')) bad.push(a,'fg_store'); });   // บรรจุก่อนฆ่าเชื้อติดคลังยาสำเร็จตรง = ลัดข้ามเครื่องฆ่าเชื้อ
@@ -1354,7 +1447,7 @@ function buildRules(){
         return pre.some(a=>adjIds(a,'autoclave'))?{s:'pass'}:{s:'warn',d:'ควรวางเครื่องฆ่าเชื้อขั้นสุดท้ายคั่นระหว่างพื้นที่บรรจุกับพื้นที่/คลังหลังฆ่าเชื้อ (แนวคิด double-door)'};}});
 
     // ทางออก/ถอดชุด (de-gowning) แยกจากทางเข้า — กันเส้นทางเข้า-ออกพื้นที่สะอาดสวนกัน
-    R.push({cl:'ข้อ 358 / Annex 1 · ทางออก/ถอดชุด', pr:'Smooth Flow', th:'มีทางออก/ถอดชุด (de-gowning) แยกจากทางเข้า ไม่ให้เส้นทางเข้า-ออกพื้นที่สะอาดสวนกัน',
+    R.push({cl:'Annex 1 §51 · (2022) §4.12 · ทางออก/ถอดชุด', pr:'Smooth Flow', th:'มีทางออก/ถอดชุด (de-gowning) แยกจากทางเข้า ไม่ให้เส้นทางเข้า-ออกพื้นที่สะอาดสวนกัน',
       run:()=>{ const clean=[f.aseptic?'fill_asept':'fill_term','comp_ster','filtration'].filter(has); if(!clean.length) return {s:'na'};
         return has('degowning')?{s:'pass'}:{s:'warn',d:'เพิ่มห้องถอดชุด/ทางออก (De-gowning) แยกจาก gowning ขาเข้า เพื่อกันคนเข้า-ออกสวนทางกันในพื้นที่สะอาด'};}});
 
@@ -1363,12 +1456,12 @@ function buildRules(){
       run:()=> has('water_sys')?{s:'pass'}:{s:'warn',d:'การผลิตปลอดเชื้อต้องมีระบบน้ำบริสุทธิ์/น้ำสำหรับฉีด (PW/WFI) — เพิ่มห้องระบบน้ำ'}});
 
     // ชุดห้องสะอาดที่ใช้ซ้ำ ต้องซักในพื้นที่แยก
-    R.push({cl:'ข้อ 352 / Annex 1 §7.17 · ซักชุดห้องสะอาด', pr:'Overall Integration', th:'ชุดห้องสะอาดที่ใช้ซ้ำ ต้องซักในพื้นที่แยกจากงานอื่น',
+    R.push({cl:'Annex 1 §45 · (2022) §7.17 · ซักชุดห้องสะอาด', pr:'Overall Integration', th:'ชุดห้องสะอาดที่ใช้ซ้ำ ต้องซักในพื้นที่แยกจากงานอื่น',
       run:()=> placedProd().length===0?{s:'na'}:
         (has('laundry')?{s:'pass'}:{s:'warn',d:'ควรมีห้องซักชุดห้องสะอาดแยกจากพื้นที่อื่น'})});
 
     // เกรดพื้นหลังขั้นต่ำของไอโซเลเตอร์ / BFS — ต้อง "ประกาศ" เกรดพื้นหลังเอง แล้วจึงตรวจว่าถึงขั้นต่ำ
-    R.push({cl:'ข้อ 330, 333–334 · เกรดขั้นต่ำ Isolator/BFS', pr:'Safety', th:'ระบุเกรดพื้นหลัง: ไอโซเลเตอร์ ≥ D · BFS ปลอดเชื้อ ≥ C (ฆ่าเชื้อขั้นสุดท้าย ≥ D)',
+    R.push({cl:'Annex 1 §23, §26–27 · (2022) §4.20, §8.105–8.106 · เกรดขั้นต่ำ Isolator/BFS', pr:'Safety', th:'ระบุเกรดพื้นหลัง: ไอโซเลเตอร์ ≥ D (แบบเปิด ≥ C ตาม (2022) §4.20) · BFS ปลอดเชื้อ ≥ C (ฆ่าเชื้อขั้นสุดท้าย ≥ D)',
       run:()=>{ const items=state.placed.filter(p=>p.id==='isolator'||p.id==='bfs'); if(!items.length) return {s:'na'};
         const undecl=[...new Set(items.filter(p=>!(p.env&&p.env.cls)).map(p=>p.id))];
         if(undecl.length) return {s:'warn',d:'ยังไม่ได้ระบุเกรดพื้นหลังใน “ข้อมูลห้อง” — ไอโซเลเตอร์ ≥ D, BFS ปลอดเชื้อ ≥ C (ฆ่าเชื้อขั้นสุดท้าย ≥ D)',rooms:undecl};
@@ -1376,72 +1469,99 @@ function buildRules(){
           return p.id==='isolator' ? rank<gradeRank.D : rank<(f.aseptic?gradeRank.C:gradeRank.D); }).map(p=>p.id))];
         return bad.length?{s:'fail',d:'พื้นหลังต่ำกว่าเกณฑ์ขั้นต่ำ — ไอโซเลเตอร์ ≥ D, BFS ปลอดเชื้อ ≥ C (ฆ่าเชื้อขั้นสุดท้าย ≥ D)',rooms:bad}:{s:'pass'};}});
 
-    // ชั่ง/จ่ายสำหรับกระบวนการปลอดเชื้อ ต้องอย่างน้อยเกรด C (Annex 1 2022 §8.10; PI 058-1 Q&A 8.10: เกรด D + ตู้ LAF ไม่พอ)
-    if(f.aseptic) R.push({cl:'Annex 1 §8.10 · ห้องชั่ง/จ่าย aseptic', pr:'Safety', th:'ห้องชั่ง/จ่ายวัตถุดิบสำหรับกระบวนการปลอดเชื้อ (aseptic) ต้องเป็นอย่างน้อยเกรด C',
+    // RABS ไม่ใช่ sealed system: ห้องที่ตั้ง RABS (background) ต้องอย่างน้อย Grade B — ต่างจาก closed isolator (≥ D)
+    if(f.aseptic) R.push({cl:'Annex 1 §3, §33 · (2022) §4.4, §4.20 · RABS', pr:'Safety', th:'RABS: ห้องที่ตั้ง RABS (background) ต้องเป็นอย่างน้อย Grade B',
+      run:()=>{ const items=state.placed.filter(p=>p.id==='rabs'); if(!items.length) return {s:'na'};
+        return items.some(p=>classRank(computeEnv(p).cls)<gradeRank.B)
+          ?{s:'fail',d:'RABS ลด direct intervention แต่ไม่ใช่ sealed system จึงลด background ไม่ได้ — ตั้ง Class ของห้อง RABS เป็น B (closed isolator จึงจะใช้ background ≥ D ได้)',rooms:['rabs']}
+          :{s:'pass'};}});
+
+    // ชั่ง/จ่ายสำหรับกระบวนการปลอดเชื้อ ต้องอย่างน้อยเกรด C: Annex 1 §32 (เตรียมสารละลายที่จะกรอง = C — การชั่งนับเป็นขั้นแรกของการเตรียม)
+    //   · (2022) §8.10 Table 4 เขียน "sampling and dispensing" ไว้ชัด · PI 058-1 Q&A 8.10 (เกรด D + ตู้ LAF ไม่พอ)
+    if(f.aseptic) R.push({cl:'Annex 1 §32 · (2022) §8.10 Table 4 · ห้องชั่ง/จ่าย aseptic', pr:'Safety', th:'ห้องชั่ง/จ่ายวัตถุดิบสำหรับกระบวนการปลอดเชื้อ (aseptic) ต้องเป็นอย่างน้อยเกรด C',
       run:()=>{ if(!has('dispensing')) return {s:'na'};
         const bad=state.placed.some(p=>p.id==='dispensing' && classRank(computeEnv(p).cls)<gradeRank.C);
-        return bad?{s:'warn',d:'ตั้ง Class ของห้องชั่ง/จ่ายเป็น C ขึ้นไปใน “ข้อมูลห้อง” — ห้องเกรด D ที่มีตู้ LAF ยังไม่พอ',rooms:['dispensing']}:{s:'pass'};}});
+        return bad?{s:'warn',d:'ตั้ง Class ของห้องชั่ง/จ่ายเป็น C ขึ้นไปใน “ข้อมูลห้อง” — ห้องเกรด D ที่มีตู้ LAF ยังไม่พอ (Annex 1 §32 ให้เตรียมสารละลายที่จะกรองในเกรด C — แอปนับการชั่งเป็นขั้นแรกของการเตรียม · (2022) Table 4 ระบุ “sampling and dispensing” ไว้ชัด)',rooms:['dispensing']}:{s:'pass'};}});
 
-    // (9) การปิดผนึกฝาอะลูมิเนียม (capping) ในกระบวนการปลอดเชื้อ ต้องอยู่ใต้ลมจ่ายเกรด A (ข้อ 427 / Annex 1 §8.27)
-    if(f.aseptic) R.push({cl:'ข้อ 427 / Annex 1 §8.27 · ปิดผนึกฝา (capping)', pr:'Safety', th:'การปิดผนึกฝาอะลูมิเนียม (capping) ในกระบวนการปลอดเชื้อ ต้องอยู่ใต้ลมจ่ายเกรด A (grade A air supply)',
+    // (9) การปิดผนึกฝาอะลูมิเนียม (capping) ในกระบวนการปลอดเชื้อ ต้องอยู่ใต้ลมจ่ายเกรด A (Annex 1 §120 · (2022) §8.27)
+    //     ตัวบทไม่บังคับ UDAF (คำอธิบายของ อย. ให้ทำ smoke study) แต่ช่อง airflow ในแอปมีแค่ UDAF/turbulent จึงใช้ UDAF แทน "ลมจ่ายเกรด A"
+    if(f.aseptic) R.push({cl:'Annex 1 §120 · (2022) §8.27 · ปิดผนึกฝา (capping)', pr:'Safety', th:'การปิดผนึกฝาอะลูมิเนียม (capping) ในกระบวนการปลอดเชื้อ ต้องอยู่ใต้ลมจ่ายเกรด A (grade A air supply)',
       run:()=>{ if(!has('capping')) return {s:'na'};
         const bad=state.placed.some(p=>p.id==='capping' && computeEnv(p).airflow!=='UDAF');
-        return bad?{s:'warn',d:'ขวดที่ปิดจุกยางแล้วแต่ยังไม่ปิดผนึกฝา ต้องได้รับลมจ่ายเกรด A ระหว่างปิดผนึก — เช่น ตู้ LAF/UDAF เหนือเครื่องปิดฝา: ตั้ง airflow=UDAF ใน “ข้อมูลห้อง”'}:{s:'pass'};}});
+        return bad?{s:'warn',d:'ขวดที่ปิดจุกยางแล้วแต่ยังไม่ปิดผนึกฝา ต้องได้รับลมจ่ายเกรด A ระหว่างปิดผนึก — เช่น ตู้ LAF/UDAF เหนือเครื่องปิดฝา: ตั้ง airflow=UDAF ใน “ข้อมูลห้อง” (ตัวบทกำหนด “ลมจ่ายเกรด A” ไม่ได้บังคับ UDAF — แอปใช้ UDAF แทนลมจ่ายเกรด A)'}:{s:'pass'};}});
+
+    // ---- เตรียม Annex 1 (2022) — แสดงอย่างเดียว ไม่นับคะแนน (info:true) เพราะยังไม่มีผลจนถึง 1 ม.ค. 2573 ----
+    R.push({info:true, cl:'(2022) §4.12 · แอร์ล็อกวัตถุดิบขั้นสุดท้าย', pr:'Smooth Flow', th:'Material Airlock ขั้นสุดท้ายมีเกรด (at rest) เท่ากับห้องที่เข้าไป',
+      run:()=>{ const gaps=airlockStageGaps(['mal']); if(gaps===null) return {s:'na'};
+        return gaps.length?{s:'warn',d:'ตั้งแต่ 1 ม.ค. 2573: '+gaps.map(gapText).join(' · ')+' — ตั้ง MAL เป็นเกรดเดียวกับห้องที่เข้า หรือใช้ MAL 2 ขั้น (เช่น D → C)',rooms:[...new Set(gaps.flatMap(g=>[g.a.id,g.dest.id]))]}:{s:'pass'};}});
+    if(f.aseptic) R.push({info:true, cl:'(2022) §8.10 Table 4 · สุ่มตัวอย่าง aseptic', pr:'Safety', th:'ห้องสุ่มตัวอย่างวัตถุดิบสำหรับกระบวนการปลอดเชื้อ เป็นอย่างน้อยเกรด C',
+      run:()=>{ if(!has('sampling')) return {s:'na'};
+        const bad=state.placed.some(p=>p.id==='sampling' && classRank(computeEnv(p).cls)<gradeRank.C);
+        return bad?{s:'warn',d:'ตั้งแต่ 1 ม.ค. 2573: (2022) Table 4 ให้สุ่มตัวอย่าง/ชั่งสำหรับเตรียมสารละลายที่จะกรอง ทำในเกรด C — ฉบับเดิม (§32) ไม่ได้ครอบคลุมการสุ่มตัวอย่างวัตถุดิบ (การชั่งนับเป็นขั้นแรกของการเตรียมสารละลาย)',rooms:['sampling']}:{s:'pass'};}});
   }
   // ---- β-lactam ----
   if(f.dedicated){
     const grp=f.dedGroup, dedAir=grp+'_airlock', dedProd=f.prod, nm={bl:'β-lactam',hm:'ฮอร์โมน',cy:'cytotoxic'}[grp]||'สายเฉพาะ';
-    R.push({cl:'GMP ข้อ 35 / Dedicated', pr:'Safety', th:'สาย '+nm+' แยกเด็ดขาด (ติดเฉพาะห้องสายเดียวกัน/แอร์ล็อก)',
+    // β-lactam = PIC/S 3.6 (ii) สารก่อภูมิแพ้สูง · ฮอร์โมน/cytotoxic = ผล QRM ตาม PIC/S 5.20–5.21 + คำอธิบายของ อย. (ฮอร์โมนเพศ/cytotoxic ผลิตในพื้นที่แยกเฉพาะ)
+    const why = grp==='bl' ? 'PIC/S 3.6 (ii): สารก่อภูมิแพ้สูง เช่น beta-lactam ต้องใช้ dedicated facility'
+      : 'PIC/S 3.6 (i), (iii) และ 5.20–5.21: เมื่อควบคุมความเสี่ยงไม่ได้หรือกำหนด residue limit ไม่ได้ ต้องแยกเป็นพื้นที่เฉพาะ (self-contained) แยกอุปกรณ์และ HVAC · อย. กำหนดให้ฮอร์โมนเพศ/cytotoxic ผลิตในพื้นที่แยกเฉพาะ';
+    R.push({cl:grp==='bl'?'PIC/S 3.6 · Dedicated':'PIC/S 3.6, 5.20–5.21 · คำอธิบาย อย. · Dedicated', pr:'Safety', th:'สาย '+nm+' แยกเด็ดขาด (ติดเฉพาะห้องสายเดียวกัน/แอร์ล็อก)',
       run:()=>{ const dl=dedProd.filter(has); if(!dl.length) return {s:'na'};
         const others = state.placed.map(p=>p.id).filter(id=>ROOMS[id] && ROOMS[id].ded!==grp && !AIRLOCKS.includes(id));
         const bad=dl.filter(b=>others.some(o=>adjIds(b,o)));
-        return bad.length?{s:'fail',d:nm+' ห้ามติดสาย/ห้องอื่น ต้องแยกอาคาร/โซน + AHU + ระบบน้ำแยก (ข้อ 35 ใช้กับ penicillin/cephalosporin/ฮอร์โมน/cytotoxic/ชีววัตถุ)',rooms:bad}:{s:'pass'};}});
-    R.push({cl:'GMP ข้อ 35 / AHU + น้ำแยก', pr:'Safety', th:'มีแอร์ล็อกเฉพาะ (AHU/ระบบน้ำแยก) เข้าสาย '+nm,
+        return bad.length?{s:'fail',d:nm+' ห้ามติดสาย/ห้องอื่น ต้องแยกอาคาร/โซน + AHU + ระบบน้ำแยก ('+why+')',rooms:bad}:{s:'pass'};}});
+    // ผังตรวจได้เฉพาะแอร์ล็อกเฉพาะสาย — AHU/ระบบน้ำแยก (PIC/S 5.21 (ii) · คำอธิบายของ อย.) ระบุใน “ข้อมูลห้อง”/เอกสาร
+    R.push({cl:'PIC/S 5.21 (ii), (x) · แอร์ล็อกเฉพาะสาย', pr:'Safety', th:'มีแอร์ล็อกเฉพาะเข้าสาย '+nm+' (AHU/ระบบน้ำแยก ระบุในเอกสาร — ผังตรวจเฉพาะแอร์ล็อก)',
       run:()=> dedProd.some(has)?
         (has(dedAir)?{s:'pass'}:{s:'fail',d:'ต้องมีแอร์ล็อกเฉพาะกันการฟุ้งข้ามสาย',rooms:dedProd.filter(has)}):{s:'na'}});
   }
 
   // ---- HVAC / สภาพแวดล้อมห้อง (F-D3-81 ข้อ 13/14) ----
   // A1: pressure cascade เป็นตัวเลข — ห้องเกรดสูงต้องความดันสูงกว่า และต่างกัน 10–15 Pa
-  R.push({cl:'ข้อ 360 · ΔP 10–15 Pa', pr:'Safety', th:'ความดันไล่จากห้องสะอาดกว่า→สะอาดน้อยกว่า และต่างกัน 10–15 Pa',
-    run:()=>{ const g=state.placed.filter(p=>ROOMS[p.id]&&ROOMS[p.id].grade); if(g.length<2) return {s:'na'};
+  R.push({cl:'Annex 1 §53 · (2022) §4.14 · ΔP 10–15 Pa', pr:'Safety', th:'ความดันไล่จากห้องสะอาดกว่า→สะอาดน้อยกว่า และต่างกัน 10–15 Pa',
+    run:()=>{ const g=state.placed.filter(p=>(f.sterile||(ROOMS[p.id]||{}).grade) && cascadeCls(p)); if(g.length<2) return {s:'na'};   // เกรดที่มีผลจริง: ตั้งเอง > เกรดคงที่ > ค่าเริ่มต้น · ยาไม่ปราศจากเชื้อ: เฉพาะห้องเกรดคงที่ (ห้อง containment ใช้ความดันลบ)
       const bad=new Set(); let warn=false, any=false;
       for(let i=0;i<g.length;i++) for(let j=i+1;j<g.length;j++){
-        if(!touching(g[i],g[j])) continue;
-        const ei=computeEnv(g[i]), ej=computeEnv(g[j]); if(ei.roomCls===ej.roomCls) continue; any=true;   // เทียบเกรดของตัวห้อง (A in B = B)
-        const hi = classRank(ei.roomCls)>classRank(ej.roomCls)? {e:ei,r:g[i]} : {e:ej,r:g[j]};
+        if(!touching(g[i],g[j]) || sealedPair(g[i],g[j])) continue;
+        const ci=cascadeCls(g[i]), cj=cascadeCls(g[j]); if(ci===cj) continue; any=true;   // เทียบเกรดของตัวห้อง (A in B = B)
+        const ei=computeEnv(g[i]), ej=computeEnv(g[j]);
+        const hi = classRank(ci)>classRank(cj)? {e:ei,r:g[i]} : {e:ej,r:g[j]};
         const lo = hi.r===g[i]? {e:ej,r:g[j]} : {e:ei,r:g[i]};
-        if(hi.e.dP<=lo.e.dP){ bad.add(g[i].id); bad.add(g[j].id); }
+        if(hi.e.dP<=lo.e.dP){ bad.add(g[i]); bad.add(g[j]); }
         else { const step=hi.e.dP-lo.e.dP; if(step<10||step>15) warn=true; }
       }
       if(!any) return {s:'na'};
-      if(bad.size) return {s:'fail',d:'ห้องเกรดสูงต้องมีความดันสูงกว่าห้องข้างเคียงที่สะอาดน้อยกว่า (อากาศไหลออกจากที่สะอาดกว่า) — แก้ค่าใน “ข้อมูลห้อง”',rooms:[...bad]};
-      return warn?{s:'warn',d:'ผลต่างความดันระหว่างห้องต่างเกรดควรอยู่ 10–15 Pa'}:{s:'pass'};}});
+      if(bad.size) return {s:'fail',d:'ห้องเกรดสูงต้องมีความดันสูงกว่าห้องข้างเคียงที่สะอาดน้อยกว่า (อากาศไหลออกจากที่สะอาดกว่า) — แก้ค่าใน “ข้อมูลห้อง”',rooms:[...new Set([...bad].map(p=>p.id))],uids:[...bad].map(p=>p.uid)};
+      return warn?{s:'warn',d:'ผลต่างความดันระหว่างห้องต่างเกรดควรอยู่ 10–15 Pa (เพดาน 15 Pa มีเฉพาะ Annex 1 §53 ฉบับเดิม — (2022) §4.14 กำหนดขั้นต่ำ 10 Pa)'}:{s:'pass'};}});
 
   // A3a: Grade A ต้องเป็น unidirectional airflow (UDAF/laminar)
-  R.push({cl:'ข้อ 310, 361 · UDAF', pr:'Safety', th:'ห้อง Grade A ต้องเป็น unidirectional airflow (0.36–0.54 m/s)',
+  R.push({cl:'Annex 1 §3, §54 · (2022) §4.4, §4.30 · UDAF', pr:'Safety', th:'ห้อง Grade A ต้องเป็น unidirectional airflow (0.36–0.54 m/s)',
     run:()=>{ const A=state.placed.filter(p=>ROOMS[p.id]&&ROOMS[p.id].grade==='A'); if(!A.length) return {s:'na'};
       const bad=A.filter(p=>computeEnv(p).airflow!=='UDAF').map(p=>p.id);
       return bad.length?{s:'fail',d:'Grade A ต้องเป็น unidirectional airflow — ตั้งใน “ข้อมูลห้อง”',rooms:bad}:{s:'pass'};}});
 
-  // A3b: ห้องมีฝุ่นต้องมีระบบดูดฝุ่น (ข้อ 42/43)
-  R.push({cl:'ข้อ 42, 43 · ดูดฝุ่น', pr:'Safety', th:'ห้องที่มีฝุ่นฟุ้ง (ชั่ง/แกรนูล/ตอก/เคลือบ/บรรจุ) ต้องมีระบบดูดฝุ่น',
+  // A3b: ห้องมีฝุ่นต้องมีระบบดูดฝุ่น (PIC/S 3.13–3.14)
+  R.push({cl:'PIC/S 3.13, 3.14 · ดูดฝุ่น', pr:'Safety', th:'ห้องที่มีฝุ่นฟุ้ง (ชั่ง/แกรนูล/ตอก/เคลือบ/บรรจุ) ต้องมีระบบดูดฝุ่น',
     run:()=>{ const dr=state.placed.filter(p=>DUST.has(p.id)); if(!dr.length) return {s:'na'};
       const bad=[...new Set(dr.filter(p=>!computeEnv(p).dust).map(p=>p.id))];
       return bad.length?{s:'warn',d:'ห้องมีฝุ่นควรมีระบบดูดฝุ่น/ตู้ปิด — ตั้งใน “ข้อมูลห้อง”',rooms:bad}:{s:'pass'};}});
 
-  // B2: พื้นที่สะอาด/ปลอดเชื้อ ต้องมี AHU จ่ายอากาศผ่าน HEPA (ข้อ 41)
-  R.push({cl:'ข้อ 41 · HVAC/HEPA', pr:'Safety', th:'พื้นที่สะอาด/ปลอดเชื้อ ต้องมี AHU จ่ายอากาศผ่าน Pre→Medium→HEPA',
-    run:()=>{ const graded=state.placed.some(p=>ROOMS[p.id]&&ROOMS[p.id].grade); if(!graded) return {s:'na'};
-      return has('ahu')?{s:'pass'}:{s:'fail',d:'ไม่มีเครื่องปรับอากาศ (AHU) จ่ายอากาศ HEPA ให้พื้นที่สะอาด = ข้อบกพร่องสำคัญ (ข้อ 41, 308)'};}});
+  // B2: พื้นที่สะอาด/ปลอดเชื้อ ต้องมี AHU จ่ายอากาศผ่าน HEPA (PIC/S 3.12)
+  R.push({cl:'PIC/S 3.12 · HVAC/HEPA', pr:'Safety', th:'พื้นที่สะอาด/ปลอดเชื้อ ต้องมี AHU จ่ายอากาศผ่าน Pre→Medium→HEPA',
+    run:()=>{ const graded=state.placed.some(p=>ROOMS[p.id]&&ROOMS[p.id].grade); if(!graded) return {s:'na'};   // เฉพาะห้องเกรดคงที่ (ขยายไปห้องที่ตั้งเกรดเองจะเปลี่ยนคะแนนไฟล์ shell)
+      return has('ahu')?{s:'pass'}:{s:'fail',d:'ไม่มีเครื่องปรับอากาศ (AHU) จ่ายอากาศ HEPA ให้พื้นที่สะอาด = ข้อบกพร่องสำคัญ (PIC/S 3.12 · Annex 1 §1)'};}});
 
-  // A2: แอร์ล็อกที่มีประตู ควรมี 2 บานคนละผนัง + interlock (ข้อ 359)
-  R.push({cl:'ข้อ 359 · interlock', pr:'Safety', th:'แอร์ล็อกควรมี 2 ประตูคนละผนัง + interlock หรือระบบเตือน (เปิดพร้อมกันไม่ได้)',
+  // A2: แอร์ล็อกที่มีประตู ควรมี 2 บานคนละผนัง (เปิดพร้อมกันไม่ได้)
+  //     Annex 1 §52 (ใช้อยู่): interlock หรือระบบเตือนแบบมองเห็น/เสียง ก็ได้ ทุกแอร์ล็อก · (2022) §4.13 (ตั้งแต่ 1 ม.ค. 2573): สู่ A/B ต้อง interlock, สู่ C/D ระบบเตือนเป็นอย่างน้อย
+  //     ผังไม่มีช่องระบุระบบเตือน จึงเตือน (warn) เฉพาะแอร์ล็อกที่เปิดเข้าเกรด A/B ที่ยังไม่ตั้ง interlock
+  //     ยาไม่ปราศจากเชื้ออ้าง PIC/S 5.21 (x) (แอร์ล็อก + pressure cascade) — คำว่า 'interlock' ต้องอยู่ใน cl เสมอ (stR('interlock') ใน fd81Items)
+  R.push({cl:f.sterile?'Annex 1 §52 · (2022) §4.13 · interlock':'PIC/S 5.21 (x) · แอร์ล็อก/interlock', pr:'Safety', th:'แอร์ล็อกควรมี 2 ประตูคนละผนัง (เปิดพร้อมกันไม่ได้)'+(f.sterile?' · แอร์ล็อกเข้าเกรด A/B ควรตั้ง interlock':''),
     run:()=>{ const air=state.placed.filter(p=>ROOMS[p.id]&&ROOMS[p.id].z==='air'&&p.id!=='corridor');   // ทางเดินไม่ใช่แอร์ล็อก
       const withDoors=air.filter(p=>state.doors.some(d=>d.room===p.uid)); if(!withDoors.length) return {s:'na'};
+      const toAB=p=>state.placed.some(q=>q!==p && !(AIRLOCKS.includes(q.id)&&q.id!=='corridor') && touching(p,q) && classRank(cascadeCls(q))>=gradeRank.B);   // ห้องที่แอร์ล็อกเปิดเข้า (ไม่นับแอร์ล็อกขั้นอื่น)
       const bad=withDoors.filter(p=>{ const ds=state.doors.filter(d=>d.room===p.uid);
-        return ds.length<2 || new Set(ds.map(d=>d.side)).size<2 || !ds.every(d=>d.interlock); }).map(p=>p.id);
-      return bad.length?{s:'warn',d:'แอร์ล็อกควรมี 2 ประตูคนละผนัง และตั้ง interlock (Alt+คลิกประตู) เพื่อรักษาการแยกความดัน — ข้อ 359 ยอมรับระบบเตือนแบบมองเห็น/เสียงแทนได้',rooms:[...new Set(bad)]}:{s:'pass'};}});
+        return ds.length<2 || new Set(ds.map(d=>d.side)).size<2 || (toAB(p) && !ds.every(d=>d.interlock)); }).map(p=>p.id);
+      return bad.length?{s:'warn',d:'แอร์ล็อกควรมี 2 ประตูคนละผนัง และแอร์ล็อกที่เข้าเกรด A/B ควรตั้ง interlock (Alt+คลิกประตู)'+(f.sterile?' — Annex 1 §52 ยอมรับ interlock หรือระบบเตือนแบบมองเห็น/เสียง (ผังไม่มีช่องระบุระบบเตือน จึงตรวจ interlock เฉพาะทางเข้า A/B) · (2022) §4.13 ตั้งแต่ 1 ม.ค. 2573: สู่ A/B ต้อง interlock, สู่ C/D ใช้ระบบเตือนเป็นอย่างน้อย':''),rooms:[...new Set(bad)]}:{s:'pass'};}});
 
   return R;
 }
@@ -1467,7 +1587,7 @@ function autoFlowIds(kind){
   return [f.prod[f.prod.length-1],'waste'];
 }
 function autoFillFlow(kind){
-  const uids=[]; autoFlowIds(kind).forEach(id=>{ const r=state.placed.find(p=>p.id===id); if(r&&!uids.includes(r.uid)) uids.push(r.uid); });
+  const uids=[]; autoFlowIds(kind).forEach(id=>{ const r=stepIds(id).flatMap(rectsOf)[0]; if(r&&!uids.includes(r.uid)) uids.push(r.uid); });   // ขั้นบรรจุใน isolator ก็เติมให้
   state.flowSeq[kind]=uids; state.flows[kind]=true;
 }
 // ตอนวาด (flowEdit) แถบ overlay ด้านบนสะท้อน "โหมดแยก": ติ๊กเฉพาะชนิดที่กำลังวาด + ปิดใช้ (คุมด้วยแถบวาด)
@@ -1554,34 +1674,40 @@ function renderForm(){
 function stepList(){
   const f=FORMS[state.form];
   const s=[
-    {t:'คลังวัตถุดิบ + การไหลของวัตถุดิบ (รับ→กักกัน→สุ่ม→ปล่อยผ่าน)', cl:'ข้อ 47–54 / PIC/S 3.18–3.25', rooms:['receiving','dedust','quarantine','sampling','released','rejected','returned','cold_store','flam_store','potent_store','pkg_store'],
+    {t:'คลังวัตถุดิบ + การไหลของวัตถุดิบ (รับ→กักกัน→สุ่ม→ปล่อยผ่าน)', cl:'PIC/S 3.18–3.25', rooms:['receiving','dedust','quarantine','sampling','released','rejected','returned','cold_store','flam_store','potent_store','pkg_store'],
       desc:'วางพื้นที่รับและจัดเก็บวัตถุดิบ โดยแยกตามสถานะให้ชัด (กักกัน / ปล่อยผ่าน / ไม่ผ่าน / ของคืน) เพื่อกันการหยิบผิด (mix-up) และการปนเปื้อนข้าม · ภาชนะขาเข้าต้องผ่านจุดทำความสะอาด (De-dust) ก่อนเข้าคลัง · วัสดุบรรจุ/ฉลาก และสารไวไฟ/ออกฤทธิ์สูง เก็บแยกและควบคุม'},
-    {t:'ห้องชั่ง/จ่าย + Material Airlock', cl:'ข้อ 42, 41', rooms:['dispensing','mal'],
+    {t:'ห้องชั่ง/จ่าย + Material Airlock', cl:'PIC/S 3.13, 3.14, 5.21 (x)', rooms:['dispensing','mal'],
       desc:'วางห้องชั่ง/จ่ายวัตถุดิบ และให้เข้าถึงผ่าน Material Airlock (MAL) ไม่เปิดตรงสู่ภายนอก เพื่อควบคุมการฟุ้งกระจายของผง'},
-    {t:'วางสายการผลิตตามลำดับ (ทิศเดียว) + ล้าง/เก็บเครื่องมือ', cl:'ข้อ 36 / PIC/S 3.7', rooms:[...f.prod,'ipc','eq_wash','eq_store'],
+    {t:'วางสายการผลิตตามลำดับ (ทิศเดียว) + ล้าง/เก็บเครื่องมือ', cl:'PIC/S 3.7', rooms:[...f.prod,'ipc','eq_wash','eq_store'],
       desc:'เรียงห้องผลิตให้ต่อเนื่องทิศทางเดียว (unidirectional) ตามลำดับกระบวนการ ไม่ให้งานย้อนทาง — ตรงกับหลัก Minimum Movement + Smooth Flow · ผังต้องมีห้องล้างเครื่องมือและคลังเก็บเครื่องมือสะอาด และห้องล้าง (เปียก) ต้องไม่ชนห้องสะอาดเกรดสูง'},
   ];
-  if(f.sterile) s.push({t:'จัดลำดับเกรดห้องสะอาด + gowning cascade ('+(f.aseptic?'D→C→B→A':'D→C')+')', cl:'ข้อ 358, 360 / Annex 1', rooms:['gowning_d','gowning_c','gowning_b','degowning','laundry','comp_ster','filtration','fill_asept','fill_term','lyo','capping','isolator','bfs'],
+  if(f.sterile) s.push({t:'จัดลำดับเกรดห้องสะอาด + gowning cascade ('+(f.aseptic?'D→C→B→A':'D→C')+')', cl:'Annex 1 §51, §53', rooms:['gowning_d','gowning_c','gowning_b','degowning','laundry','comp_ster','filtration','fill_asept','fill_term','lyo','capping','rabs','isolator','bfs'],
     desc:'ไล่เกรดความสะอาดจากสกปรกไปสะอาด ('+(f.aseptic?'D→C→B→A':'D→C')+') ห้องต่างเกรดห้ามติดกันเกิน 1 ระดับ และเข้าห้องสะอาดต้องผ่านห้องเปลี่ยนชุด (gowning) เป็นขั้น ๆ'});
   if(f.dedicated){ const nm={bl:'β-lactam',hm:'ฮอร์โมน',cy:'cytotoxic'}[f.dedGroup]||'สายเฉพาะ';
-    s.push({t:'แยกสาย '+nm+' เด็ดขาด + แอร์ล็อก/AHU/น้ำแยก', cl:'GMP ข้อ 35', rooms:[...f.prod,f.dedGroup+'_airlock'],
-      desc:'สาย '+nm+' ต้องแยกออกจากทุกสาย ต้องมีแอร์ล็อก/AHU/ระบบน้ำเฉพาะ และรักษาความดันลบ (containment) — หลักเดียวกันนี้ (ข้อ 35) ใช้กับ penicillin, cephalosporin, ฮอร์โมน, cytotoxic และชีววัตถุ'}); }
-  s.push({t:'ทางเดิน + Personnel Airlock (คนเข้าทางเดียว)', cl:'ข้อ 60, 34', rooms:['corridor','pal','gowning','change_room'],
+    const why = f.dedGroup==='bl' ? 'ตาม PIC/S 3.6 (ii) สารก่อภูมิแพ้สูง เช่น beta-lactam ต้องใช้ dedicated facility'
+      : 'ตาม PIC/S 3.6 (i), (iii) และ 5.20–5.21 เมื่อควบคุมความเสี่ยงไม่ได้หรือกำหนด residue limit ไม่ได้ ต้องแยกเป็นพื้นที่เฉพาะ (self-contained) · อย. กำหนดให้ฮอร์โมนเพศ/cytotoxic ผลิตในพื้นที่แยกเฉพาะ';
+    s.push({t:'แยกสาย '+nm+' เด็ดขาด + แอร์ล็อก/AHU/น้ำแยก', cl:f.dedGroup==='bl'?'PIC/S 3.6, 5.21':'PIC/S 3.6, 5.20–5.21', rooms:[...f.prod,f.dedGroup+'_airlock'],
+      desc:'สาย '+nm+' ต้องแยกออกจากทุกสาย ต้องมีแอร์ล็อก/AHU/ระบบน้ำเฉพาะ และรักษาความดันลบ (containment) — '+why+' (มาตรการทางเทคนิคดู PIC/S 5.21)'}); }
+  s.push({t:'ทางเดิน + Personnel Airlock (คนเข้าทางเดียว)', cl:'PIC/S 3.31, 3.5', rooms:['corridor','pal','gowning','change_room'],
     desc:'จัดทางเดินและ Personnel Airlock ให้บุคลากรเข้าสู่พื้นที่ผลิตทางเดียว ผ่านห้องเปลี่ยนชุด ไม่ปนกับเส้นทางวัตถุดิบ'});
-  s.push({t:'บรรจุ + คลังยาสำเร็จรูป', cl:'ข้อ 44 / PIC/S 3.15', rooms:['primary_pack','secondary_pack','fg_store'],
+  s.push({t:'บรรจุ + คลังยาสำเร็จรูป', cl:'PIC/S 3.15', rooms:['primary_pack','secondary_pack','fg_store'],
     desc:'วางพื้นที่บรรจุปฐมภูมิ/ทุติยภูมิ และคลังยาสำเร็จรูปที่ปลายสาย ให้ผลิตภัณฑ์ไหลออกทิศทางเดียวสู่คลัง'});
-  s.push({t:'QC — แยกห้องจุลชีววิทยาออกจากผลิต', cl:'ข้อ 55, 56 / PIC/S 3.26–3.27', rooms:['qc_chem','qc_micro','qc_instr','retained','qc_receipt','qc_gown'],
+  s.push({t:'QC — แยกห้องจุลชีววิทยาออกจากผลิต', cl:'PIC/S 3.26–3.27', rooms:['qc_chem','qc_micro','qc_instr','retained','qc_receipt','qc_gown'],
     desc:'แยกห้องปฏิบัติการ QC ออกจากพื้นที่ผลิต โดยเฉพาะห้องจุลชีววิทยา (Micro) ที่ห้ามติดพื้นที่ผลิตเพื่อกันการปนเปื้อนข้าม · ผัง QC ที่ยื่น อย. ต้องแสดงจุดรับ/เก็บตัวอย่าง และห้องเปลี่ยนชุดเข้า micro · micro ต้องมีทางเข้าของตัวเอง ไม่เดินผ่านแล็บเคมี'});
-  s.push({t:'สวัสดิการ + ระบบสนับสนุน (อย่าให้ชนพื้นที่ผลิต)', cl:'ข้อ 59–61 / PIC/S 3.30–3.32', rooms:['toilet','canteen','office','ahu','water_sys','workshop','waste'],
+  s.push({t:'สวัสดิการ + ระบบสนับสนุน (อย่าให้ชนพื้นที่ผลิต)', cl:'PIC/S 3.30–3.32', rooms:['toilet','canteen','office','ahu','water_sys','workshop','waste'],
     desc:'วางสวัสดิการและระบบสนับสนุน โดยห้องน้ำ/โรงอาหารต้องไม่เปิดตรงสู่พื้นที่ผลิตหรือจัดเก็บ'});
   s.push({t:'วาดเส้นทางการไหลเอง (ปุ่มปากกา “วาด”) → ตรวจ crossover → แก้จุดที่ไขว้', cl:'ตรวจสอบ', rooms:[],
     desc:'กดปุ่มปากกา (วาดเส้นทาง) ในแถบเครื่องมือด้านล่าง แล้วเลือกชนิดการไหล (คน/วัตถุดิบ/ผลิตภัณฑ์/ของเสีย) คลิกห้องเรียงลำดับเพื่อกำหนดเส้นทางเอง (หรือกด “เติมอัตโนมัติ” เป็นตัวช่วย) แล้วดูจุดที่เส้นทางคนกับวัตถุดิบตัดกัน ปรับผังให้ไม่ไขว้'});
   return s;
 }
 
+// เทคโนโลยีบรรจุทางเลือก — วางอย่างใดอย่างหนึ่งก็นับว่าขั้นนั้นครบ
+const STEP_ALTS=[['fill_asept','rabs','isolator','bfs','fill_term']];
 function stepDone(st){
   const rel=st.rooms.filter(id=>FORMS[state.form].rooms.includes(id));
-  return rel.length>0 && rel.every(has);
+  const prod=prodIds();   // ห้องผลิต: ใช้หลักเดียวกับกฎความครบถ้วน (isolator แทนบรรจุปลอดเชื้อได้ · BFS ไม่แทน)
+  return rel.length>0 && rel.every(id=>{ if(prod.includes(id)) return hasStep(id);
+    const g=STEP_ALTS.find(a=>a.includes(id)); return g ? g.some(x=>rel.includes(x)&&has(x)) : has(id); });
 }
 
 function renderSteps(){
@@ -1598,7 +1724,7 @@ function renderPalette(){
   const box=$('#palette'); box.innerHTML='';
   const f=FORMS[state.form], steps=stepList(), cur=steps[state.step];
   const groups={'Storage':[...CORE_STORE,'pkg_store','returned','flam_store','potent_store','cold_store'],
-    'Production':[...f.prod,'isolator','bfs','ipc','primary_pack','secondary_pack','eq_wash','eq_store'],
+    'Production':[...f.prod,'rabs','isolator','bfs','ipc','primary_pack','secondary_pack','eq_wash','eq_store'],
     'Airlocks & flow':['corridor','pal','mal','passbox','dedust','gowning','gowning_d','gowning_c','gowning_b','degowning','bl_airlock','hm_airlock','cy_airlock'],
     'Quality control':['qc_chem','qc_micro','qc_instr','retained','qc_receipt','qc_gown'],
     'Support & utilities':['change_room','toilet','canteen','office','laundry','ahu','water_sys','workshop','waste']};
@@ -1611,7 +1737,7 @@ function renderPalette(){
       const c=el('button','pitem'+dim);
       c.dataset.q=(r.en+' '+r.th).toLowerCase();
       c.innerHTML=`<span class="pico" style="--z:${ZB[r.z]}"><svg class="ico"><use href="#${ricon(id)}"/></svg></span>`+
-        `<span class="pname">${r.en}</span>`+(r.grade?`<span class="pgrade">${r.grade}</span>`:'');
+        `<span class="pname">${r.en}</span>`+(defaultGrade(id)?`<span class="pgrade">${defaultGrade(id)}</span>`:'');
       c.title=r.th; c.onclick=()=>addRoom(id);
       gd.appendChild(c);
     });
@@ -1662,10 +1788,12 @@ function closeStepModal(){ $('#stepmodal').hidden=true; }
 function renderRooms(){
   [...floor.querySelectorAll('.room')].forEach(n=>n.remove());
   $('#hint').style.display=state.placed.length?'none':'flex';
-  const badIds=new Set(); lastResults.filter(r=>r.s==='fail').forEach(r=>{(r.rooms||[]).forEach(x=>badIds.add(x));});
+  // ห้องที่ผิดกฎ: กฎที่ระบุห้องเป็นรายห้อง (uids) ไฮไลต์เฉพาะห้องนั้น — ไม่ไฮไลต์ห้อง id เดียวกันที่ไม่เกี่ยว (เช่น ทางเดินอื่น)
+  const badIds=new Set(), badU=new Set(); lastResults.filter(r=>r.s==='fail'&&!r.info).forEach(r=>{
+    if(r.uids&&r.uids.length) r.uids.forEach(u=>badU.add(u)); else (r.rooms||[]).forEach(x=>placedIdsFor(x).forEach(y=>badIds.add(y))); });
   state.placed.forEach(p=>{
     const r=ROOMS[p.id]; if(!r) return;
-    const bad=badIds.has(p.id);
+    const bad=badIds.has(p.id)||badU.has(p.uid);
     const d=el('div','room'+(state.sel===p.uid?' sel':'')+(bad?' bad':'')+(r.overlay?' overlay':''));
     d.style.left=p.x*CELL+'px'; d.style.top=p.y*CELL+'px';
     d.style.width=p.w*CELL-3+'px'; d.style.height=p.h*CELL-3+'px';
@@ -1673,11 +1801,12 @@ function renderRooms(){
     d.style.borderColor=ZB[r.z];
     d.style.color='#1e2a3a';
     d.tabIndex=0; d.setAttribute('role','button');
-    d.setAttribute('aria-label', r.th+' — '+ZNAME[r.z]+(r.grade?' เกรด '+r.grade:'')+(bad?' (ผิดกฎ)':''));
+    const gc=computeEnv(p).cls, gchip=gradeRank[gc]?gc:'';   // เกรดที่มีผลจริง: ค่าที่ตั้งใน “ข้อมูลห้อง” หรือค่าเริ่มต้นของห้อง
+    d.setAttribute('aria-label', r.th+' — '+ZNAME[r.z]+(gchip?' เกรด '+gchip:'')+(bad?' (ผิดกฎ)':''));
     d.title=r.en+' · '+r.th+' · '+ZNAME[r.z];
     const pr=state.showPressure?computeEnv(p).dP:0;
     const pbadge=pr!==0?`<span class="pbadge ${pr>0?'pos':'neg'}">${pr>0?'+':''}${pr} Pa</span>`:'';
-    d.innerHTML=`<span class="zcode">${ZCODE[r.z]||''}</span><div>${r.en}</div>`+(r.grade?`<span class="grd">${r.grade}</span>`:'')+pbadge+`<span class="rsz" aria-hidden="true"></span>`;
+    d.innerHTML=`<span class="zcode">${ZCODE[r.z]||''}</span><div>${r.en}</div>`+(gchip?`<span class="grd">${gchip}</span>`:'')+pbadge+`<span class="rsz" aria-hidden="true"></span>`;
     d.dataset.uid=p.uid;
     d.addEventListener('focus',()=>{ state.sel=+d.dataset.uid; [...floor.querySelectorAll('.room')].forEach(n=>n.classList.toggle('sel', n===d)); });
     floor.appendChild(d);
@@ -1760,41 +1889,41 @@ function updateSchedulePrint(){ const el=$('#schedprint'); if(el) el.innerHTML='
 
 /* ---------- B4: เช็คลิสต์ F-D3-81 ---------- */
 function fd81Items(){
-  const grd=state.placed.some(p=>ROOMS[p.id]&&ROOMS[p.id].grade);
+  const grd=state.placed.some(p=>ROOMS[p.id]&&ROOMS[p.id].grade);   // ตรงกับกฎ HVAC/HEPA (ห้องเกรดคงที่)
   const rule=frag=>{ const r=lastResults.find(x=>x.cl.includes(frag)); return r?r.s:'na'; };
   const stR=frag=>{ const s=rule(frag); return s==='pass'?'covered':s==='na'?'na':'partial'; };
   const yn=(b,partial)=>b?'covered':(partial?'partial':'missing');
   const core=['receiving','quarantine','released','rejected','dispensing','fg_store'];
   const names=ids=>ids.map(id=>ROOMS[id]?ROOMS[id].th:id).join(' · ');
-  // ข้อ 9 — ต้องมีห้องเปลี่ยนชุด + PAL/gowning ที่ "เข้าสู่พื้นที่ผลิต" จริง (กฎ ข้อ 60, 34) และสายปลอดเชื้อต้องผ่าน gowning cascade (กฎ ข้อ 358, 350)
+  // ข้อ 9 — ต้องมีห้องเปลี่ยนชุด + PAL/gowning ที่ "เข้าสู่พื้นที่ผลิต" จริง (กฎ PIC/S 3.31, 3.5) และสายปลอดเชื้อต้องผ่าน gowning cascade (กฎ Annex 1 §51, §43)
   const gownBase=has('change_room')&&GOWNINGS.some(has);   // gowning_d/c/b ของสายปลอดเชื้อก็นับ (ไม่ต้องมี PAL ทั่วไป)
-  const cascade=FORMS[state.form].sterile?rule('ข้อ 358, 350'):'pass';
-  const access=rule('ข้อ 60, 34');
+  const cascade=FORMS[state.form].sterile?rule('§51, §43'):'pass';
+  const access=rule('PIC/S 3.31, 3.5');
   const st9 = gownBase&&cascade!=='fail'&&access!=='fail' ? 'covered' : ((gownBase||GOWNINGS.some(has))?'partial':'missing');
-  const note9=[!has('change_room')&&state.placed.length?'ยังขาด: ห้องเปลี่ยนชุด (Change room)':'', !GOWNINGS.some(has)&&state.placed.length?'ยังขาด: PAL/ห้องเปลี่ยนชุดเข้าพื้นที่ผลิต':'', cascade==='fail'?'ห้องเปลี่ยนชุดตามเกรดยังไม่ครบ (ดูรายการตรวจ gowning cascade)':'', access==='fail'?'PAL/ห้องเปลี่ยนชุดยังไม่เชื่อมเข้าสายผลิต (ดูรายการตรวจ ข้อ 60, 34)':''].filter(Boolean).join(' · ');
+  const note9=[!has('change_room')&&state.placed.length?'ยังขาด: ห้องเปลี่ยนชุด (Change room)':'', !GOWNINGS.some(has)&&state.placed.length?'ยังขาด: PAL/ห้องเปลี่ยนชุดเข้าพื้นที่ผลิต':'', cascade==='fail'?'ห้องเปลี่ยนชุดตามเกรดยังไม่ครบ หรือขั้นสุดท้ายเกรดต่ำกว่าห้องที่เข้า (ดูรายการตรวจ gowning cascade)':'', access==='fail'?'PAL/ห้องเปลี่ยนชุดยังไม่เชื่อมเข้าสายผลิต (ดูรายการตรวจ PIC/S 3.31, 3.5)':''].filter(Boolean).join(' · ');
   // ข้อ 10 — ห้องตามข้อความของข้อเอง + ห้องล้าง/คลังเครื่องมือสะอาด (ตรงกับกฎ "F-D3-81 ข้อ 10")
-  const miss10=[...core,'sampling',...prodIds(),'eq_wash','eq_store'].filter(id=>!has(id));
+  const miss10=[...core,'sampling',...prodIds(),'eq_wash','eq_store'].filter(id=>!hasStep(id));   // บรรจุใน isolator นับเป็นขั้นบรรจุปลอดเชื้อ
   const noQC=!has('qc_chem')&&!has('qc_micro');
   const ok10=!miss10.length&&!noQC;
   const note10=state.placed.length&&!ok10 ? 'ยังขาด: '+[names(miss10), noQC?'ห้อง QC':''].filter(Boolean).join(' · ') : '';
-  // ข้อ 16 — ผัง QC ครบ (เคมี + micro + รับ/เก็บตัวอย่าง + เปลี่ยนชุดเข้า micro) และแยกจากผลิตจริง (ตรงกับกฎ ข้อ 55, 56)
+  // ข้อ 16 — ผัง QC ครบ (เคมี + micro + รับ/เก็บตัวอย่าง + เปลี่ยนชุดเข้า micro) และแยกจากผลิตจริง (ตรงกับกฎ PIC/S 3.26–3.27)
   const need16=['qc_chem','qc_micro','qc_receipt','qc_gown'], miss16=need16.filter(id=>!has(id)), anyQC=need16.some(has);
-  const qcSepBad=lastResults.some(r=>r.cl.startsWith('ข้อ 55')&&(r.s==='fail'||r.s==='warn'));
+  const qcSepBad=lastResults.some(r=>r.cl.startsWith('PIC/S 3.26')&&(r.s==='fail'||r.s==='warn'));
   const st16 = !miss16.length&&!qcSepBad ? 'covered' : (anyQC?'partial':'missing');
-  const note16=anyQC ? [miss16.length?'ยังขาด: '+names(miss16):'', qcSepBad?'ห้อง QC ยังแยกไม่ครบตามข้อ 55 (ดูรายการตรวจ)':''].filter(Boolean).join(' · ') : '';
+  const note16=anyQC ? [miss16.length?'ยังขาด: '+names(miss16):'', qcSepBad?'ห้อง QC ยังแยกไม่ครบตาม PIC/S 3.26 (ดูรายการตรวจ)':''].filter(Boolean).join(' · ') : '';
   return [
     {no:'9',  item:'ห้องเปลี่ยนชุด + gowning เข้าพื้นที่ผลิตตามเกรด', st:st9, note:note9},
     {no:'10', item:'ผังผลิต+คลัง ห้องมีชื่อครบ (รับ/กักกัน/สุ่ม/ปล่อยผ่าน/ชั่ง/ผลิต/บรรจุ/QC/FG) + ห้องล้างและคลังเครื่องมือสะอาด', st:yn(ok10,state.placed.length>0), note:note10},
     {no:'13', item:'HVAC ต่อห้อง: class · T · RH · ΔP · airflow · ACH · dust · HEPA · alarm', st:grd?'partial':'na', note:'กรอกใน “ข้อมูลห้อง” แล้วดูปุ่ม “ตาราง”'},
-    {no:'13a',item:'มี AHU จ่ายอากาศ HEPA ให้พื้นที่สะอาด (ข้อ 41)', st:grd?yn(has('ahu'),false):'na'},
-    {no:'13b',item:'ความดันไล่ 10–15 Pa สูง→ต่ำ (ข้อ 360)', st:stR('ΔP')},
-    {no:'13c',item:'Grade A เป็น unidirectional airflow (ข้อ 310/361)', st:stR('UDAF')},
-    {no:'13d',item:'ระบบดูดฝุ่นในห้องมีฝุ่น (ข้อ 42/43)', st:stR('ดูดฝุ่น')},
+    {no:'13a',item:'มี AHU จ่ายอากาศ HEPA ให้พื้นที่สะอาด (PIC/S 3.12)', st:grd?yn(has('ahu'),false):'na'},
+    {no:'13b',item:'ความดันไล่ 10–15 Pa สูง→ต่ำ (Annex 1 §53)', st:stR('ΔP')},
+    {no:'13c',item:'Grade A เป็น unidirectional airflow (Annex 1 §3, §54)', st:stR('UDAF')},
+    {no:'13d',item:'ระบบดูดฝุ่นในห้องมีฝุ่น (PIC/S 3.13–3.14)', st:stR('ดูดฝุ่น')},
     {no:'14', item:'ระบุ/คุม T · RH · ΔP ในผลิต+คลัง', st:'partial', note:'กรอกใน “ข้อมูลห้อง”'},
     {no:'16', item:'ผัง QC (เคมี/จุลชีววิทยา + รับ/เก็บตัวอย่าง + เปลี่ยนชุดเข้า micro) แยกจากผลิต', st:st16, note:note16},
     {no:'19', item:'ระบบน้ำ PW/WFI', st:yn(has('water_sys'),false)},
     {no:'P2S-9', item:'แอร์ล็อก/พาสบ็อกซ์ ระหว่างพื้นที่ต่างระดับความสะอาด', st:yn(hasMaterialAirlock(),false)},
-    {no:'P2S-9b', item:'ประตูแอร์ล็อก 2 บาน + interlock (ข้อ 359)', st:stR('interlock')},
+    {no:'P2S-9b', item:FORMS[state.form].sterile?'ประตูแอร์ล็อก 2 บานคนละผนัง ไม่เปิดพร้อมกัน (Annex 1 §52) · interlock เมื่อเปิดเข้าเกรด A/B ((2022) §4.13)':'ประตูแอร์ล็อก 2 บานคนละผนัง ไม่เปิดพร้อมกัน (PIC/S 5.21 (x))', st:stR('interlock')},
   ];
 }
 function renderFD81(){
@@ -1848,7 +1977,7 @@ function drawFlows(){
 let lastResults=[];
 function evaluate(){
   const rules=buildRules();
-  lastResults=rules.map(r=>{ const out=r.run(); return {th:r.th,cl:r.cl,pr:r.pr||'',s:out.s,d:out.d||'',rooms:out.rooms||[]}; });
+  lastResults=rules.map(r=>{ const out=r.run(); return {th:r.th,cl:r.cl,pr:r.pr||'',s:out.s,d:out.d||'',rooms:out.rooms||[],uids:out.uids||null,info:!!r.info}; });
   renderRules(); renderRooms(); renderSteps(); updateSchedulePrint();
 }
 
@@ -1865,10 +1994,10 @@ function applyRulesFilter(){
   else if(em){ em.remove(); }
 }
 // คลิกรายการที่ไม่ผ่าน → เลือก + กระพริบห้องที่เกี่ยวข้องบนผัง
-function flashFail(rooms){
+function flashFail(rooms,uids){
   if(!rooms||!rooms.length) return;
-  let target=null;
-  for(const id of rooms){ const p=state.placed.find(pp=>pp.id===id); if(p){ target=p; break; } }
+  let target=(uids||[]).map(u=>state.placed.find(pp=>pp.uid===u)).find(Boolean)||null;
+  if(!target) for(const id of rooms){ const p=state.placed.find(pp=>pp.id===id); if(p){ target=p; break; } }
   if(!target) return;
   state.sel=target.uid; renderRooms();
   const node=floor.querySelector('.room[data-uid="'+target.uid+'"]');
@@ -1880,17 +2009,19 @@ function renderRules(){
   const box=$('#rules'); box.innerHTML='';
   let pass=0,fail=0,warn=0,na=0,appl=0;
   lastResults.forEach(r=>{
-    if(r.s!=='na') appl++; else na++;
-    if(r.s==='pass')pass++; if(r.s==='fail')fail++; if(r.s==='warn')warn++;
-    const d=el('div','rule '+r.s); d.dataset.status=r.s;
-    const ic={pass:'✓',fail:'✕',warn:'!',na:'–'}[r.s];
+    if(!r.info){   // แถว info (เตรียม Annex 1 ฉบับ 2022) ไม่นับคะแนน — ไม่เข้าตัวหาร
+      if(r.s!=='na') appl++; else na++;
+      if(r.s==='pass')pass++; if(r.s==='fail')fail++; if(r.s==='warn')warn++; }
+    const d=el('div','rule '+(r.info?'info i-'+r.s:r.s)); d.dataset.status=r.info?'info':r.s;
+    const ic=(r.info?{pass:'✓',fail:'i',warn:'i',na:'–'}:{pass:'✓',fail:'✕',warn:'!',na:'–'})[r.s];
     const hint = r.d ? `<div class="detail">${r.d}</div>` : (r.s==='na'?'<div class="detail">ยังไม่ประเมิน — วางห้องที่เกี่ยวข้องก่อน</div>':'');
     const pr = r.pr?`<span class="pr">${r.pr}</span>`:'';
-    // เลข § ของ Annex 1 เป็นของฉบับ 2022 — ไทยใช้ฉบับเดิมถึง 31 ธ.ค. 2572 (ประกาศ สธ. 2569 ข้อ 3(1))
-    const ed = /Annex 1 §/.test(r.cl) ? `<span class="ed" title="เลข § ตาม Annex 1 ฉบับ 2022 — ประเทศไทยใช้ Annex 1 ฉบับเดิม (PE 009-16) ถึง 31 ธ.ค. 2572 และใช้ฉบับ 2022 ตั้งแต่ 1 ม.ค. 2573 (ประกาศ สธ. พ.ศ. 2569 ข้อ 3(1))">Annex 1 ฉบับ 2022 · ไทยใช้ 1 ม.ค. 2573</span>` : '';
-    d.innerHTML=`<div class="ic">${ic}</div><div><div>${r.th}</div>${hint}<span class="cl">${r.cl}</span>${pr}${ed}</div>`;
-    if(r.s==='fail'){ const rooms=(r.rooms||[]).filter(id=>state.placed.some(pp=>pp.id===id));
-      if(rooms.length){ d.title='คลิกเพื่อไปที่ห้องที่เกี่ยวข้องบนผัง'; d.onclick=()=>flashFail(rooms); }
+    // Annex 1 §N = PE 009-16 (ใช้ถึง 31 ธ.ค. 2572) · (2022) §x.y = Annex 1 ฉบับ 2022 ซึ่งใช้ตั้งแต่ 1 ม.ค. 2573 (ประกาศ สธ. 2569 ข้อ 3(1))
+    const ed = /\(2022\)/.test(r.cl) ? `<span class="ed" title="Annex 1 §N = PE 009-16 ซึ่งใช้ถึง 31 ธ.ค. 2572 · (2022) §x.y = Annex 1 ฉบับ 2022 ซึ่งใช้ตั้งแต่ 1 ม.ค. 2573 (ประกาศ สธ. พ.ศ. 2569 ข้อ 3(1))">(2022) = ฉบับที่ใช้ตั้งแต่ 1 ม.ค. 2573</span>` : '';
+    const nb = r.info ? `<span class="nb" title="ข้อกำหนดของ Annex 1 ฉบับ 2022 ที่ยังไม่มีผลจนถึง 1 ม.ค. 2573 — แสดงเพื่อเตรียมการ ไม่นับคะแนน">ไม่นับคะแนน</span>` : '';
+    d.innerHTML=`<div class="ic">${ic}</div><div><div>${r.th}</div>${hint}<span class="cl">${r.cl}</span>${pr}${ed}${nb}</div>`;
+    if(r.s==='fail'&&!r.info){ const rooms=[...new Set((r.rooms||[]).flatMap(placedIdsFor))].filter(id=>state.placed.some(pp=>pp.id===id));
+      if(rooms.length){ d.title='คลิกเพื่อไปที่ห้องที่เกี่ยวข้องบนผัง'; d.onclick=()=>flashFail(rooms,r.uids); }
       else d.style.cursor='default'; }
     box.appendChild(d);
   });
@@ -1907,7 +2038,7 @@ function renderRules(){
   const setc=(id,n)=>{ const e=$('#'+id); if(e) e.textContent=n; };
   setc('rc_all',lastResults.length); setc('rc_fail',fail); setc('rc_warn',warn);
   applyRulesFilter();
-  const req=prodIds(), reqPlaced=req.filter(has).length;
+  const req=prodIds(), reqPlaced=req.filter(hasStep).length;   // บรรจุใน isolator นับเป็นขั้นบรรจุปลอดเชื้อ
   $('#completenote').textContent = req.length? `ห้องผลิต: วางแล้ว ${reqPlaced}/${req.length} ขั้น` : '';
   const cross=anyCross(), wcross=wasteCross();
   const flowsHidden = !state.flows.personnel || !state.flows.material;
@@ -1915,7 +2046,7 @@ function renderRules(){
   if(cross) notes.push(`⚠ เส้นทางคน↔วัตถุดิบตัดกัน ${cross} จุด`+(flowsHidden?' (เปิดชั้นคน/วัตถุดิบเพื่อดู)':''));
   if(wcross) notes.push(`⚠ เส้นทางของเสียตัดเส้นทางอื่น ${wcross} จุด`);
   $('#crossnote').textContent = notes.join(' · ');
-  const allProd = req.length? req.every(has) : true;
+  const allProd = req.length? req.every(hasStep) : true;
   $('#win').classList.toggle('win', fail===0 && appl>3 && allProd);
 }
 
@@ -2098,7 +2229,7 @@ function loadScaffold(){
 function exportJSON(){
   const data={form:state.form, placed:state.placed, doors:state.doors, flowSeq:state.flowSeq, schedule:scheduleRows(),
     result:{ score:+$('#gscore').textContent, pass:+$('#passn').textContent, fail:+$('#failn').textContent, warn:+$('#warnn').textContent,
-      rules:lastResults.map(r=>({th:r.th,cl:r.cl,s:r.s})) }};
+      rules:lastResults.map(r=>Object.assign({th:r.th,cl:r.cl,s:r.s}, r.info?{info:true}:{})) }};
   const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=el('a'); a.href=URL.createObjectURL(b); a.download='plant-layout-'+state.form+'.json'; a.click();
 }
